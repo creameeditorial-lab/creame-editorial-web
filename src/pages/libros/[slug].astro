@@ -6,7 +6,7 @@ import Amigos from "../../components/Amigos.astro";
 import Decoracion from "../../components/Decoracion.astro";
 import Galeria from "../../components/Galeria.astro";
 import BotonCompra from "../../components/BotonCompra.astro";
-import { enlaceCompra, enlaceSeguro, sitio, tieneTexto, texto } from "../../lib/sitio";
+import { enlaceCompra, enlaceSeguro, sitio, tieneTexto, texto, tiendaOficial } from "../../lib/sitio";
 
 export async function getStaticPaths() {
   const libros = await getCollection("libros", ({ data }) => data.publicado);
@@ -19,6 +19,7 @@ export async function getStaticPaths() {
 const { libro } = Astro.props;
 const { Content } = await render(libro);
 const muestraDescarga = enlaceSeguro(sitio.muestraDescarga);
+const tienda = tiendaOficial();
 const productos = libro.data.productos.map((producto) => ({
   ...producto,
   href: enlaceCompra(producto.id, producto.enlaceCompra),
@@ -73,8 +74,8 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
           <a class="boton boton-secundario" href="#muestra">Ver la muestra</a>
           {
             muestraDescarga && (
-              <a class="boton boton-secundario" href={muestraDescarga} rel="noopener noreferrer">
-                Descarga la muestra gratuita
+              <a class="boton boton-secundario" href={muestraDescarga} rel="noopener noreferrer" target="_blank">
+                Descargar el mini-cuaderno gratis
               </a>
             )
           }
@@ -103,6 +104,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
               {producto.paginas && <p class="meta">{producto.paginas} páginas</p>}
               {tieneTexto(producto.formato) && <p class="meta">{producto.formato}</p>}
               {producto.precioVisible && <p class="precio">{producto.precioVisible}</p>}
+              {tieneTexto(producto.nota) && <p class="nota-oferta">{producto.nota}</p>}
               <div class="botones">
                 {producto.href ? (
                   <BotonCompra
@@ -117,6 +119,16 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
           ))
         }
       </div>
+      {
+        tienda && (
+          <p class="centrado" style="margin-top:1.4rem">
+            Tienda oficial:{" "}
+            <a href={tienda} rel="noopener noreferrer" target="_blank">
+              creameeditorial.gumroad.com
+            </a>
+          </p>
+        )
+      }
     </div>
   </section>
 
@@ -204,8 +216,8 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
         {
           hayCompra && (
             <li>
-              <strong>Compra:</strong> usa el botón de la opción que prefieras y completa el pago
-              en la página de compra.
+              <strong>Compra o descarga:</strong> usa el botón de la opción que prefieras.
+              El mini-cuaderno se descarga gratis y el libro para colorear se compra en Gumroad.
             </li>
           )
         }

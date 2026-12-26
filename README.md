@@ -20,7 +20,7 @@ Si un correo, una red social o un video está vacío, ese dato no se muestra. En
 
 | Qué | Archivo |
 | --- | --- |
-| Correo, enlaces de compra, redes, videos y enlace de la muestra | `configuracion.json` |
+| Correo, tienda, enlaces de compra, redes, videos y enlace de la muestra | `configuracion.json` |
 | Un libro o recurso | `contenido/libros/` |
 | Una entrada del blog o del vlog | `contenido/blog/` |
 | Modelos para copiar | `contenido/plantillas/libro.md` y `contenido/plantillas/entrada.md` |
@@ -31,9 +31,12 @@ Si un correo, una red social o un video está vacío, ese dato no se muestra. En
 Abre `configuracion.json`. Deja un valor entre comillas vacías `""` si todavía no existe.
 
 ```json
-"correo": "",
+"correo": "creameholding@gmail.com",
+"tienda": "https://creameeditorial.gumroad.com",
+"muestraDescarga": "https://creameeditorial.gumroad.com/l/capy-mini-cuaderno-gratis-mini-free-pack",
 "enlacesCompra": {
-  "capy-pdf": "",
+  "capy-mini": "https://creameeditorial.gumroad.com/l/capy-mini-cuaderno-gratis-mini-free-pack",
+  "capy-pdf": "https://creameeditorial.gumroad.com/l/capy-libro-para-colorear-coloring-printable-book",
   "capy-ilustrado": "",
   "capy-paquete": "",
   "capy-amazon": "",
@@ -44,12 +47,7 @@ Abre `configuracion.json`. Deja un valor entre comillas vacías `""` si todavía
 }
 ```
 
-Cuando tengas el dato, escríbelo entre las comillas. Por ejemplo:
-
-```json
-"correo": "hola@ejemplo.com",
-"capy-pdf": "https://tu-tienda.example/capy"
-```
+Cuando tengas un dato nuevo, escríbelo entre las comillas. Deja `""` en redes o plataformas que todavía no estén confirmadas, para que no aparezcan botones vacíos.
 
 El `id` de cada producto del libro debe coincidir con la clave de `enlacesCompra`. También puedes poner el enlace en el campo `enlaceCompra` del propio libro; si ese campo tiene valor, se usa ese.
 
@@ -61,15 +59,18 @@ Abre `contenido/libros/capy.md`. Cada versión está en la lista `productos`.
 
 | Versión | `id` | Dónde va el enlace |
 | --- | --- | --- |
-| PDF para colorear | `capy-pdf` | `configuracion.json` → `enlacesCompra.capy-pdf` |
+| Mini-Cuaderno bilingüe gratis | `capy-mini` | `configuracion.json` → `enlacesCompra.capy-mini` |
+| Libro para colorear bilingüe (PDF) | `capy-pdf` | `enlacesCompra.capy-pdf` |
 | Cuento ilustrado a color en PDF | `capy-ilustrado` | `enlacesCompra.capy-ilustrado` |
 | Paquete de los dos PDF | `capy-paquete` | `enlacesCompra.capy-paquete` |
 | Libro para colorear en tapa blanda | `capy-amazon` | `enlacesCompra.capy-amazon` |
 | Licencia de aula | `capy-aula` | `enlacesCompra.capy-aula` |
 
+El Mini-Cuaderno es gratis (USD 0). El libro para colorear cuesta USD 6.99. En el lanzamiento, el código `CAPYGUMROAD` da $2 de descuento (USD 4.99) y está limitado a las primeras 20 personas.
+
 Para publicar una versión:
 
-1. Escribe el precio en el campo `precio` de esa versión, en `capy.md`. Ejemplo: `precio: "USD 6,99"`.
+1. Escribe el precio en el campo `precio` de esa versión, en `capy.md`. Ejemplo: `precio: "USD 6.99"`.
 2. Escribe el nombre de la tienda en `plataforma`. Ejemplo: `plataforma: "Gumroad"` o `plataforma: "Amazon"`.
 3. Pega el enlace de compra en `configuracion.json`, en la clave del mismo `id`. También puedes pegarlo en `enlaceCompra` de esa versión; si ese campo tiene valor, se usa ese.
 4. Guarda y vuelve a generar el sitio.
@@ -150,6 +151,10 @@ git add .
 git commit -m "Actualiza contenido de la web"
 git push
 ```
+
+## Respaldo de Gumroad y códigos QR
+
+La carpeta `gumroad-y-qr/` guarda copias de la landing del mini-cuaderno, el bloque de códigos QR para WordPress y los SVG de los QR. Esos archivos no forman parte de las páginas públicas del sitio. El PDF completo de los libros no se guarda en este repositorio.
 
 ## Publicación
 

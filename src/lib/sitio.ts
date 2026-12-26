@@ -7,6 +7,7 @@ export type Configuracion = {
   anio: string;
   urlSitio: string;
   correo: string;
+  tienda: string;
   muestraDescarga: string;
   enlacesCompra: Record<string, string>;
   redes: Record<string, string>;
@@ -29,7 +30,7 @@ export function enlaceSeguro(valor: string | undefined | null): string {
   try {
     const url = new URL(limpio);
     if (url.protocol === "https:" || url.protocol === "http:") {
-      return url.toString();
+      return limpio;
     }
   } catch {
     return "";
@@ -51,6 +52,14 @@ export function correoContacto(): string {
   const correo = texto(sitio.correo);
   if (!correo || !correo.includes("@") || correo.includes(" ")) return "";
   return correo;
+}
+
+export function tiendaOficial(): string {
+  return enlaceSeguro(sitio.tienda);
+}
+
+export function enlaceProducto(idProducto: string): string {
+  return enlaceCompra(idProducto);
 }
 
 export function redesPublicas(): { nombre: string; url: string }[] {

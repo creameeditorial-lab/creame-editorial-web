@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Decoracion from "../components/Decoracion.astro";
-import { correoContacto, redesPublicas } from "../lib/sitio";
+import { correoContacto, redesPublicas, tiendaOficial } from "../lib/sitio";
 
 const correo = correoContacto();
 const redes = redesPublicas();
+const tienda = tiendaOficial();
 ---
 
 <Base
@@ -29,6 +30,16 @@ const redes = redesPublicas();
             </p>
           ) : (
             <p>CreaMe Editorial está en Quito, Ecuador.</p>
+          )
+        }
+        {
+          tienda && (
+            <p>
+              Tienda oficial:{" "}
+              <a href={tienda} rel="noopener noreferrer" target="_blank">
+                creameeditorial.gumroad.com
+              </a>
+            </p>
           )
         }
         {

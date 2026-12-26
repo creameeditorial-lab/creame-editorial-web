@@ -454,6 +454,7 @@ body:has(main > .fondo-espresso:last-child) .pie::before {
 .datos dd { margin: 0; }
 
 .precio { font-size: 1.25rem; font-weight: 800; margin: 0.4rem 0 0; }
+.nota-oferta { font-size: 0.95rem; margin: 0.35rem 0 0; }
 
 .migas { font-size: 0.92rem; padding: 1rem 0 0; }
 .migas ol {

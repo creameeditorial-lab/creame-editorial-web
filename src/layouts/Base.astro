@@ -6,6 +6,7 @@ import {
   redesPublicas,
   rutaActual,
   sitio,
+  tiendaOficial,
   urlAbsoluta,
 } from "../lib/sitio";
 
@@ -26,6 +27,7 @@ const {
 const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
 const correo = correoContacto();
 const redes = redesPublicas();
+const tienda = tiendaOficial();
 const imagenOg = urlAbsoluta(imagen);
 const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
 ---
@@ -49,7 +51,8 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
     <meta name="twitter:title" content={titulo} />
     <meta name="twitter:description" content={descripcion} />
     <meta name="twitter:image" content={imagenOg} />
-    <link rel="icon" href="/imagenes/favicon-32.png" type="image/png" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/imagenes/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/imagenes/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -145,6 +148,16 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
               ) : (
                 <p>
                   <a href="/contacto">Ir a la página de contacto</a>
+                </p>
+              )
+            }
+            {
+              tienda && (
+                <p>
+                  Tienda:{" "}
+                  <a href={tienda} rel="noopener noreferrer" target="_blank">
+                    Gumroad
+                  </a>
                 </p>
               )
             }

@@ -14,6 +14,7 @@ const producto = z.object({
   paginas: z.number().optional(),
   formato: z.string().optional(),
   precio: z.string().optional(),
+  nota: z.string().optional(),
   enlaceCompra: z.string().optional(),
   plataforma: z.string().optional(),
   textoBoton: z.string().optional(),

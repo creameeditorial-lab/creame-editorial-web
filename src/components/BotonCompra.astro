@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { href, texto, principal = true } = Astro.props;
+const externo = href.startsWith("http://") || href.startsWith("https://");
 ---
 
 {
@@ -13,7 +14,8 @@ const { href, texto, principal = true } = Astro.props;
     <a
       class:list={["boton", principal ? "boton-principal" : "boton-secundario"]}
       href={href}
-      rel="noopener noreferrer"
+      rel={externo ? "noopener noreferrer" : undefined}
+      target={externo ? "_blank" : undefined}
     >
       {texto}
     </a>

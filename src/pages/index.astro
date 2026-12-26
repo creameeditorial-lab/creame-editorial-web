@@ -5,7 +5,7 @@ import Adorno from "../components/Adorno.astro";
 import Amigos from "../components/Amigos.astro";
 import Decoracion from "../components/Decoracion.astro";
 import Galeria from "../components/Galeria.astro";
-import { enlaceSeguro, sitio } from "../lib/sitio";
+import { enlaceProducto, enlaceSeguro, sitio, tiendaOficial } from "../lib/sitio";
 
 const libros = (await getCollection("libros", ({ data }) => data.publicado)).sort(
   (a, b) => a.data.orden - b.data.orden,
@@ -15,6 +15,9 @@ const entradas = (await getCollection("blog", ({ data }) => data.publicado)).sor
   (a, b) => b.data.fecha.localeCompare(a.data.fecha),
 );
 const muestraDescarga = enlaceSeguro(sitio.muestraDescarga);
+const enlaceLibro = enlaceProducto("capy-pdf");
+const enlaceMini = enlaceProducto("capy-mini") || muestraDescarga;
+const tienda = tiendaOficial();
 const muestrasInicio = capy?.data.muestras.filter((muestra) =>
   muestra.src.includes("conoce-a-los-amigos") ||
   muestra.src.includes("muestra-colorear-una-pequena-ayuda"),
@@ -44,22 +47,38 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
         </p>
         <div class="botones">
           <a class="boton boton-principal" href="/libros/capy">Conoce a Capy</a>
-          <a class="boton boton-secundario" href="/libros/capy#formatos">Ver formatos y versiones</a>
-          <a class="boton boton-secundario" href="/libros/capy#muestra">Ver la muestra</a>
           {
-            muestraDescarga && (
-              <a class="boton boton-secundario" href={muestraDescarga} rel="noopener noreferrer">
-                Descarga la muestra gratuita
+            enlaceLibro && (
+              <a class="boton boton-principal" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
+                Comprar el libro en Gumroad
               </a>
             )
           }
+          {
+            enlaceMini && (
+              <a class="boton boton-secundario" href={enlaceMini} rel="noopener noreferrer" target="_blank">
+                Descargar el mini-cuaderno gratis
+              </a>
+            )
+          }
+          <a class="boton boton-secundario" href="/libros/capy#formatos">Ver formatos y versiones</a>
+          <a class="boton boton-secundario" href="/libros/capy#muestra">Ver la muestra</a>
         </div>
         <p class="meta" style="margin-top:1rem">
           Tomo bilingüe #1 · Libro para colorear en PDF · 38 páginas · Ages / Edad +3
         </p>
         <p class="meta">
-          También hay cuento ilustrado a color, paquete de los dos PDF, tapa blanda y licencia de aula.
+          El libro para colorear en PDF cuesta USD 6.99. En el lanzamiento, el código CAPYGUMROAD da $2 de descuento (USD 4.99) para las primeras 20 personas.
+          También hay mini-cuaderno gratis, cuento ilustrado a color, paquete de los dos PDF, tapa blanda y licencia de aula.
           <a href="/libros/capy#formatos">Ver formatos y versiones</a>
+          {
+            tienda && (
+              <>
+                {" "}
+                <a href={tienda} rel="noopener noreferrer" target="_blank">Visitar la tienda en Gumroad</a>
+              </>
+            )
+          }
         </p>
       </div>
       <figure class="figura portada">
@@ -166,9 +185,16 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
         <div class="botones" style="justify-content:center">
           <a class="boton boton-principal" href="/libros/capy#muestra">Ver la muestra completa</a>
           {
-            muestraDescarga && (
-              <a class="boton boton-secundario" href={muestraDescarga} rel="noopener noreferrer">
-                Descargar muestra gratuita
+            enlaceMini && (
+              <a class="boton boton-secundario" href={enlaceMini} rel="noopener noreferrer" target="_blank">
+                Descargar el mini-cuaderno gratis
+              </a>
+            )
+          }
+          {
+            enlaceLibro && (
+              <a class="boton boton-secundario" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
+                Comprar el libro en Gumroad
               </a>
             )
           }

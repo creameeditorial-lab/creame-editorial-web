@@ -3,10 +3,14 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Amigos from "../../components/Amigos.astro";
 import Decoracion from "../../components/Decoracion.astro";
+import { enlaceProducto, tiendaOficial } from "../../lib/sitio";
 
 const libros = (await getCollection("libros", ({ data }) => data.publicado)).sort(
   (a, b) => a.data.orden - b.data.orden,
 );
+const enlaceLibro = enlaceProducto("capy-pdf");
+const enlaceMini = enlaceProducto("capy-mini");
+const tienda = tiendaOficial();
 ---
 
 <Base
@@ -55,10 +59,34 @@ const libros = (await getCollection("libros", ({ data }) => data.publicado)).sor
                 </p>
               )}
               <a class="enlace-tarjeta" href={`/libros/${libro.id}#formatos`}>Ver formatos y versiones →</a>
+              {libro.id === "capy" && (
+                <div class="botones" style="margin-top:0.9rem">
+                  {enlaceMini && (
+                    <a class="boton boton-secundario" href={enlaceMini} rel="noopener noreferrer" target="_blank">
+                      Descargar el mini-cuaderno gratis
+                    </a>
+                  )}
+                  {enlaceLibro && (
+                    <a class="boton boton-principal" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
+                      Comprar el libro en Gumroad
+                    </a>
+                  )}
+                </div>
+              )}
             </article>
           ))
         }
       </div>
+      {
+        tienda && (
+          <p style="margin-top:1.4rem">
+            Tienda oficial:{" "}
+            <a href={tienda} rel="noopener noreferrer" target="_blank">
+              creameeditorial.gumroad.com
+            </a>
+          </p>
+        )
+      }
       <h2 style="margin-top:2.2rem">Los amigos del primer libro</h2>
       <Amigos />
       <figure class="figura banner-ilustrado">
