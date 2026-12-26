@@ -2,6 +2,14 @@
 
 Sitio web de CreaMe Editorial, el sello editorial de Mycaela Cabrera en Quito, Ecuador. Es un sitio estático: no usa base de datos ni servidor propio. Los textos visibles están en español.
 
+## Enlaces oficiales en Gumroad
+
+- Tienda general: [https://creameeditorial.gumroad.com](https://creameeditorial.gumroad.com)
+- Libro para colorear bilingüe (PDF, 38 pp., USD 6.99 · cupón `CAPYGUMROAD` a USD 4.99 para las primeras 20 personas): [https://creameeditorial.gumroad.com/l/capy-libro-para-colorear-coloring-printable-book](https://creameeditorial.gumroad.com/l/capy-libro-para-colorear-coloring-printable-book)
+- Mini-Cuaderno bilingüe Gratis (PDF, 7 pp., USD 0): [https://creameeditorial.gumroad.com/l/capy-mini-cuaderno-gratis-mini-free-pack](https://creameeditorial.gumroad.com/l/capy-mini-cuaderno-gratis-mini-free-pack)
+
+Los PDFs completos se venden y entregan únicamente desde Gumroad (nunca se suben a este repositorio).
+
 El PDF completo de los libros **no** forma parte de este repositorio ni de la web. En la web solo aparecen la portada y las páginas de muestra autorizadas.
 
 ## Qué hay en el sitio
@@ -154,7 +162,7 @@ git push
 
 ## Respaldo de Gumroad y códigos QR
 
-La carpeta `gumroad-y-qr/` guarda copias de la landing del mini-cuaderno, el bloque de códigos QR para WordPress y los SVG de los QR. Esos archivos no forman parte de las páginas públicas del sitio. El PDF completo de los libros no se guarda en este repositorio.
+La carpeta `gumroad-y-qr/` guarda copias de la landing del mini-cuaderno, la landing del libro para colorear, el bloque de códigos QR para WordPress y los SVG de los QR. Esos archivos no forman parte de las páginas públicas del sitio. El PDF completo de los libros no se guarda en este repositorio.
 
 ## Publicación
 
