@@ -1,0 +1,68 @@
+---
+interface Muestra {
+  src: string;
+  alt: string;
+  pie?: string;
+}
+
+interface Props {
+  muestras: Muestra[];
+  id?: string;
+}
+
+const { muestras, id = "galeria-muestra" } = Astro.props;
+---
+
+{
+  muestras.length > 0 && (
+    <div class="galeria" id={id}>
+      {muestras.map((muestra, indice) => (
+        <figure class:list={["figura", indice === 0 && muestras.length !== 2 && "principal"]}>
+          <button
+            type="button"
+            data-ampliar
+            data-src={muestra.src}
+            data-alt={muestra.alt}
+            aria-label={`Ampliar: ${muestra.alt}`}
+          >
+            <img src={muestra.src} alt={muestra.alt} loading={indice === 0 ? "eager" : "lazy"} />
+          </button>
+          {muestra.pie && <figcaption>{muestra.pie}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+<dialog class="dialogo-muestra" id="dialogo-muestra" aria-label="Imagen ampliada">
+  <div class="dialogo-caja">
+    <button class="cerrar-dialogo" type="button" data-cerrar-dialogo aria-label="Cerrar imagen ampliada">
+      ×
+    </button>
+    <img alt="Imagen ampliada de la muestra" />
+  </div>
+</dialog>
+
+<script>
+  const dialogo = document.getElementById("dialogo-muestra");
+  const imagen = dialogo?.querySelector("img");
+  const cerrar = dialogo?.querySelector("[data-cerrar-dialogo]");
+
+  document.querySelectorAll("[data-ampliar]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      if (!(dialogo instanceof HTMLDialogElement) || !(imagen instanceof HTMLImageElement)) return;
+      if (!(boton instanceof HTMLElement)) return;
+      imagen.src = boton.dataset.src ?? "";
+      imagen.alt = boton.dataset.alt ?? "";
+      dialogo.showModal();
+    });
+  });
+
+  cerrar?.addEventListener("click", () => {
+    if (dialogo instanceof HTMLDialogElement) dialogo.close();
+  });
+
+  dialogo?.addEventListener("click", (evento) => {
+    if (evento.target === dialogo && dialogo instanceof HTMLDialogElement) dialogo.close();
+  });
+</script>

@@ -1,0 +1,76 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Amigos from "../../components/Amigos.astro";
+import Decoracion from "../../components/Decoracion.astro";
+
+const libros = (await getCollection("libros", ({ data }) => data.publicado)).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
+---
+
+<Base
+  titulo="Libros y recursos | CreaMe Editorial"
+  descripcion="Catálogo de CreaMe Editorial: libros y recursos creativos para niñas y niños desde 3 años."
+>
+  <section class="seccion">
+    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <Decoracion src="/imagenes/lapiz-color.png" class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
+    <div class="contenedor">
+      <span class="antetitulo">Catálogo</span>
+      <h1>Libros y recursos</h1>
+      <p class="lectura">
+        Aquí encuentras los libros de CreaMe Editorial. Cada ficha muestra la historia, la muestra
+        y las opciones disponibles.
+      </p>
+      <div class="fila-insignias" aria-hidden="true">
+        <img src="/imagenes/linea-capy.png" alt="" width="62" height="93" />
+        <img src="/imagenes/linea-tone.png" alt="" width="62" height="77" />
+        <img src="/imagenes/linea-dany.png" alt="" width="48" height="67" />
+        <img src="/imagenes/linea-mara.png" alt="" width="58" height="66" />
+        <img src="/imagenes/lapiz-color.png" alt="" width="42" height="52" />
+      </div>
+      <div class="tres-col" style="margin-top:1.6rem">
+        {
+          libros.map((libro) => (
+            <article class="tarjeta">
+              <a href={`/libros/${libro.id}`}>
+                <img src={libro.data.portada} alt={libro.data.portadaAlt} />
+              </a>
+              {libro.data.serie && (
+                <span class="categoria">
+                  {libro.data.serie}
+                  {libro.data.numero ? ` · #${libro.data.numero}` : ""}
+                </span>
+              )}
+              <h2 style="font-size:1.25rem">
+                <a href={`/libros/${libro.id}`}>{libro.data.titulo}</a>
+              </h2>
+              <p>{libro.data.descripcionCorta}</p>
+              {libro.data.edad && <p class="meta">{libro.data.edad}</p>}
+              {libro.data.productos.length > 0 && (
+                <p class="nota">
+                  {libro.data.productos.map((producto) => producto.nombre).join(" · ")}
+                </p>
+              )}
+              <a class="enlace-tarjeta" href={`/libros/${libro.id}#formatos`}>Ver formatos y versiones →</a>
+            </article>
+          ))
+        }
+      </div>
+      <h2 style="margin-top:2.2rem">Los amigos del primer libro</h2>
+      <Amigos />
+      <figure class="figura banner-ilustrado">
+        <img
+          src="/imagenes/amigos-prado.jpg"
+          alt="Capy, Tone, Dany y Mara juntos en el prado, entre flores y mariposas"
+          width="1280"
+          height="759"
+          loading="lazy"
+        />
+        <figcaption>Capy y sus amigos te esperan en el prado.</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>

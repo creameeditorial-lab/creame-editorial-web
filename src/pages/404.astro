@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Decoracion from "../components/Decoracion.astro";
+---
+
+<Base
+  titulo="Página no encontrada | CreaMe Editorial"
+  descripcion="La página que buscas no está disponible."
+>
+  <section class="seccion">
+    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={56} alto={49} />
+    <Decoracion src="/imagenes/flores-rosadas.png" class="deco-flor deco-flor-izq" ancho={219} alto={150} />
+    <div class="contenedor dos-col">
+      <div class="lectura">
+        <h1>No encontramos esa página</h1>
+        <p>Puedes volver al inicio o conocer el libro de Capy.</p>
+        <div class="botones">
+          <a class="boton boton-principal" href="/">Ir al inicio</a>
+          <a class="boton boton-secundario" href="/libros/capy">Ver la ficha de Capy</a>
+        </div>
+      </div>
+      <figure class="figura retrato-amigo">
+        <img
+          src="/imagenes/capy-retrato.png"
+          alt="Capy, la capibara con mochila y una margarita, de pie en el prado"
+          width="258"
+          height="418"
+        />
+        <figcaption>Capy te espera en el prado.</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>

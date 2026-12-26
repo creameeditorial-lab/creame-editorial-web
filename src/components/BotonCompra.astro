@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  texto: string;
+  principal?: boolean;
+}
+
+const { href, texto, principal = true } = Astro.props;
+---
+
+{
+  href && (
+    <a
+      class:list={["boton", principal ? "boton-principal" : "boton-secundario"]}
+      href={href}
+      rel="noopener noreferrer"
+    >
+      {texto}
+    </a>
+  )
+}

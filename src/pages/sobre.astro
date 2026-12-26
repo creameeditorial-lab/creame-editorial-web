@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+import Decoracion from "../components/Decoracion.astro";
+---
+
+<Base
+  titulo="Sobre la editorial | CreaMe Editorial"
+  descripcion="CreaMe Editorial es el sello editorial de CreaMe Holding, en Quito, Ecuador. Crea materiales para familias, cuidadores y docentes de niñas y niños de 3 a 7 años."
+  imagen="/imagenes/logo-creame-editorial.png"
+  imagenAlt="Logo de CreaMe Editorial"
+>
+  <section class="seccion">
+    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <div class="contenedor dos-col invertida">
+      <div class="logo-marco">
+        <img
+          src="/imagenes/logo-creame-editorial.png"
+          alt="Logo de CreaMe Editorial"
+          width="220"
+          height="220"
+        />
+      </div>
+      <div>
+        <span class="antetitulo">Quito, Ecuador · Desde 2026</span>
+        <h1>Historias para mirar, colorear y conversar</h1>
+        <p>
+          CreaMe Editorial es el sello editorial de CreaMe Holding, una marca creativa de Quito,
+          Ecuador. Hacemos materiales para familias, cuidadores y docentes que buscan actividades
+          creativas para niñas y niños de 3 a 7 años.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion fondo-suave">
+    <div class="contenedor lectura">
+      <h2>Por qué existimos</h2>
+      <p>
+        Nuestra misión es ofrecer historias cercanas y claras, para que niñas y niños aprendan
+        jugando. Queremos que cada página invite a mirar, colorear y conversar, en casa o en el aula.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <Decoracion src="/imagenes/linea-sol.png" class="deco-linea deco-sol" ancho={58} alto={63} />
+    <div class="contenedor">
+      <h2>Lo que nos guía</h2>
+      <div class="dos-col-igual" style="margin-top:1.4rem">
+        <article class="tarjeta">
+          <img class="tarjeta-icono" src="/imagenes/linea-capy.png" alt="" width="72" height="108" aria-hidden="true" />
+          <h3>Aprender jugando</h3>
+          <p>Las actividades están pensadas para disfrutar, imaginar y conversar, sin prisa.</p>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta-icono" src="/imagenes/linea-tone.png" alt="" width="72" height="89" aria-hidden="true" />
+          <h3>Bilingüismo natural</h3>
+          <p>
+            En nuestro primer libro, el inglés y el español conviven en cada página, para leer y
+            escuchar los dos idiomas con naturalidad.
+          </p>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta-icono" src="/imagenes/linea-mara.png" alt="" width="72" height="82" aria-hidden="true" />
+          <h3>Amistad y cooperación</h3>
+          <p>Las historias celebran la amistad, la ayuda mutua y la cooperación.</p>
+        </article>
+        <article class="tarjeta">
+          <img class="tarjeta-icono" src="/imagenes/lapiz-color.png" alt="" width="56" height="69" aria-hidden="true" />
+          <h3>Materiales fáciles de usar</h3>
+          <p>
+            Buscamos instrucciones claras y materiales que se puedan usar en casa y en el aula.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion fondo-suave">
+    <Decoracion src="/imagenes/mariposa-amarilla.png" class="deco-mariposa deco-mariposa-tres" ancho={50} alto={58} />
+    <div class="contenedor">
+      <div class="lectura">
+        <h2>Quién está detrás</h2>
+        <p>
+          Mycaela Cabrera es la fundadora de CreaMe Editorial. Estudió Ciencias Políticas y
+          Relaciones Internacionales y tiene formación de posgrado en comunicación política. Su
+          experiencia docente y bilingüe, en inglés y español, da criterio para las edades, las
+          instrucciones y los materiales para el aula.
+        </p>
+        <h2>El primer título y lo que sigue</h2>
+        <p>
+          Nuestro primer título es «Capy: Better Together! / Capy: ¡Juntos es Mejor!», un libro
+          bilingüe sobre la amistad, la ayuda mutua y la cooperación. El libro para colorear tiene
+          trazos gruesos y áreas amplias. También hay un cuento ilustrado a todo color. El plan es
+          seguir con una serie de Capy: libros, cuentos y videos.
+        </p>
+      </div>
+      <figure class="figura banner-ilustrado">
+        <img
+          src="/imagenes/amigos-prado.jpg"
+          alt="Capy y sus amigos Tone, Dany y Mara en el prado del primer libro de la editorial"
+          width="1280"
+          height="759"
+          loading="lazy"
+        />
+        <figcaption>Capy, Tone, Dany y Mara, los amigos del primer título.</figcaption>
+      </figure>
+      <div class="botones">
+        <a class="boton boton-principal" href="/libros/capy">Conoce a Capy</a>
+        <a class="boton boton-secundario" href="/contacto">Contacto</a>
+      </div>
+    </div>
+  </section>
+</Base>

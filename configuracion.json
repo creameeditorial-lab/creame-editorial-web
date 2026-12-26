@@ -1,0 +1,25 @@
+{
+  "nombre": "CreaMe Editorial",
+  "lema": "Libros y actividades creativas para niñas y niños de 3 a 7 años.",
+  "ciudad": "Quito, Ecuador",
+  "anio": "2026",
+  "urlSitio": "",
+  "correo": "",
+  "muestraDescarga": "",
+  "enlacesCompra": {
+    "capy-pdf": "",
+    "capy-ilustrado": "",
+    "capy-paquete": "",
+    "capy-amazon": "",
+    "capy-aula": ""
+  },
+  "redes": {
+    "instagram": "",
+    "facebook": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "videos": {
+    "vlog01": ""
+  }
+}

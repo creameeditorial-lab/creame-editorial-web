@@ -1,0 +1,64 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Decoracion from "../components/Decoracion.astro";
+import { correoContacto } from "../lib/sitio";
+
+const libros = await getCollection("libros", ({ data }) => data.publicado);
+const preguntas = libros.flatMap((libro) =>
+  libro.data.preguntas.map((item) => ({ ...item, libro: libro.data.titulo })),
+);
+const correo = correoContacto();
+---
+
+<Base
+  titulo="Preguntas frecuentes | CreaMe Editorial"
+  descripcion="Preguntas frecuentes sobre Capy, el tomo bilingüe #1 de CreaMe Editorial."
+>
+  <section class="seccion">
+    <Decoracion src="/imagenes/mariposa-amarilla.png" class="deco-mariposa deco-mariposa-hero" ancho={52} alto={61} />
+    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <div class="contenedor">
+      <div class="encabezado-ilustrado">
+        <div class="lectura">
+          <h1>Preguntas frecuentes</h1>
+          <p>
+            Aquí respondemos las dudas más comunes sobre Capy, el tomo bilingüe #1, en su libro para
+            colorear y su cuento ilustrado a color.
+            {
+              correo && (
+                <>
+                  {" "}Si no encuentras lo que buscas, escríbenos a <a href={`mailto:${correo}`}>{correo}</a>.
+                </>
+              )
+            }
+          </p>
+        </div>
+        <figure class="figura retrato-amigo">
+          <img
+            src="/imagenes/capy-retrato.png"
+            alt="Capy, la capibara con mochila y una margarita"
+            width="258"
+            height="418"
+          />
+        </figure>
+      </div>
+      <div class="lectura faq" style="margin-top:1.4rem">
+        {
+          preguntas.map((item, indice) => (
+            <details open={indice === 0}>
+              <summary>{item.pregunta}</summary>
+              <p>{item.respuesta}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p style="margin-top:1.6rem">
+        ¿Tienes otra pregunta? Visita la página de <a href="/contacto">contacto</a>.
+      </p>
+      <div class="botones">
+        <a class="boton boton-principal" href="/libros/capy">Ver la ficha de Capy</a>
+      </div>
+    </div>
+  </section>
+</Base>

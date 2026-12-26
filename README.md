@@ -1,1 +1,156 @@
-# creame-editorial-web
+# CreaMe Editorial
+
+Sitio web de CreaMe Editorial, el sello editorial de Mycaela Cabrera en Quito, Ecuador. Es un sitio estático: no usa base de datos ni servidor propio. Los textos visibles están en español.
+
+El PDF completo de los libros **no** forma parte de este repositorio ni de la web. En la web solo aparecen la portada y las páginas de muestra autorizadas.
+
+## Qué hay en el sitio
+
+- Inicio
+- Libros y recursos
+- Ficha de cada libro, con muestra ampliable
+- Blog y vlog
+- Preguntas frecuentes
+- Sobre la editorial
+- Contacto
+
+Si un correo, una red social o un video está vacío, ese dato no se muestra. En la ficha de cada libro, la sección **Formatos y versiones** sí se ve siempre. Si una versión todavía no tiene enlace de compra, aparece la insignia **Próximamente**, que no se puede pulsar. Si el precio está vacío, no se muestra precio.
+
+## Dónde editar
+
+| Qué | Archivo |
+| --- | --- |
+| Correo, enlaces de compra, redes, videos y enlace de la muestra | `configuracion.json` |
+| Un libro o recurso | `contenido/libros/` |
+| Una entrada del blog o del vlog | `contenido/blog/` |
+| Modelos para copiar | `contenido/plantillas/libro.md` y `contenido/plantillas/entrada.md` |
+| Imágenes | `public/imagenes/` |
+
+### Configuración central
+
+Abre `configuracion.json`. Deja un valor entre comillas vacías `""` si todavía no existe.
+
+```json
+"correo": "",
+"enlacesCompra": {
+  "capy-pdf": "",
+  "capy-ilustrado": "",
+  "capy-paquete": "",
+  "capy-amazon": "",
+  "capy-aula": ""
+},
+"videos": {
+  "vlog01": ""
+}
+```
+
+Cuando tengas el dato, escríbelo entre las comillas. Por ejemplo:
+
+```json
+"correo": "hola@ejemplo.com",
+"capy-pdf": "https://tu-tienda.example/capy"
+```
+
+El `id` de cada producto del libro debe coincidir con la clave de `enlacesCompra`. También puedes poner el enlace en el campo `enlaceCompra` del propio libro; si ese campo tiene valor, se usa ese.
+
+`urlSitio` puede quedar vacío hasta que exista la dirección pública. Cuando la tengas, escríbela completa, por ejemplo `https://www.ejemplo.com`.
+
+### Precios y enlaces de cada versión
+
+Abre `contenido/libros/capy.md`. Cada versión está en la lista `productos`.
+
+| Versión | `id` | Dónde va el enlace |
+| --- | --- | --- |
+| PDF para colorear | `capy-pdf` | `configuracion.json` → `enlacesCompra.capy-pdf` |
+| Cuento ilustrado a color en PDF | `capy-ilustrado` | `enlacesCompra.capy-ilustrado` |
+| Paquete de los dos PDF | `capy-paquete` | `enlacesCompra.capy-paquete` |
+| Libro para colorear en tapa blanda | `capy-amazon` | `enlacesCompra.capy-amazon` |
+| Licencia de aula | `capy-aula` | `enlacesCompra.capy-aula` |
+
+Para publicar una versión:
+
+1. Escribe el precio en el campo `precio` de esa versión, en `capy.md`. Ejemplo: `precio: "USD 6,99"`.
+2. Escribe el nombre de la tienda en `plataforma`. Ejemplo: `plataforma: "Gumroad"` o `plataforma: "Amazon"`.
+3. Pega el enlace de compra en `configuracion.json`, en la clave del mismo `id`. También puedes pegarlo en `enlaceCompra` de esa versión; si ese campo tiene valor, se usa ese.
+4. Guarda y vuelve a generar el sitio.
+
+Cuando el enlace existe, la tarjeta muestra el botón **Comprar en** seguido del nombre de la plataforma. Si `plataforma` está vacío, el botón dice **Comprar**.
+
+Si el precio está vacío, la tarjeta no muestra precio. Si el enlace está vacío, muestra **Próximamente** y no hay botón. No inventes un precio ni un enlace: publícalos solo cuando estén confirmados.
+
+El PDF completo no se sube a esta carpeta ni a la web.
+
+### Cómo agregar un libro
+
+1. Copia `contenido/plantillas/libro.md`.
+2. Pégalo en `contenido/libros/` con un nombre corto, sin espacios. Ejemplo: `contenido/libros/nuevo-libro.md`.
+3. Borra las líneas que empiezan con `#`.
+4. Completa título, subtítulo, idiomas, edad, páginas, serie, número, portada, muestras, la lista de versiones en `productos` y las preguntas. Cada versión lleva `id`, `nombre`, `detalle`, `formato`, `precio`, `enlaceCompra` y `plataforma`.
+5. Pon `publicado: true` cuando quieras que se vea.
+6. Copia la portada y las muestras a `public/imagenes/`.
+7. Si el libro tiene compra, agrega su `id` en `enlacesCompra` dentro de `configuracion.json`.
+
+La ficha nueva queda en `/libros/nuevo-libro`.
+
+### Cómo agregar una entrada
+
+1. Copia `contenido/plantillas/entrada.md`.
+2. Pégalo en `contenido/blog/` con un nombre corto. Ejemplo: `contenido/blog/nueva-entrada.md`.
+3. Completa título, extracto, categoría, fecha, imagen y texto.
+4. Categorías posibles: `Actividades para familias`, `Para docentes`, `Detrás de Capy`.
+5. Si hay video, crea una clave en `videos` de `configuracion.json` y pon esa clave en el campo `video` de la entrada. Puedes pegar el enlace de YouTube o solo el código del video.
+6. Pon `publicado: true`.
+
+El video se muestra con YouTube sin cookies, sin reproducción automática y con carga diferida. Si la clave está vacía, no aparece ningún reproductor.
+
+## Cómo previsualizar en tu computadora
+
+Necesitas [Node.js](https://nodejs.org/) 22 o superior.
+
+```bash
+npm install
+npm run dev
+```
+
+Abre la dirección que aparece en la terminal, normalmente `http://localhost:4321`.
+
+Para revisar la versión final:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Cómo guardar el código en tu GitHub privado
+
+1. Entra a [https://github.com](https://github.com) con tu cuenta.
+2. Pulsa **New repository**.
+3. Pon un nombre, por ejemplo `creame-editorial`.
+4. Marca **Private**.
+5. No marques la opción de crear un README, porque este proyecto ya tiene uno.
+6. Pulsa **Create repository**.
+7. En la carpeta de este proyecto, ejecuta estos comandos y cambia `TU-USUARIO` por tu usuario de GitHub:
+
+```bash
+git init
+git add .
+git commit -m "Sitio de CreaMe Editorial"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/creame-editorial.git
+git push -u origin main
+```
+
+8. Si GitHub pide iniciar sesión, usa el navegador o un token personal. No compartas ese token.
+9. Abre el repositorio y confirma que dice **Private**.
+
+Si más adelante cambias un texto, un precio o un enlace:
+
+```bash
+git add .
+git commit -m "Actualiza contenido de la web"
+git push
+```
+
+## Publicación
+
+La publicación pública la decides tú. Esta primera versión está pensada para revisarse en privado, en celular y en escritorio, antes de abrirla.

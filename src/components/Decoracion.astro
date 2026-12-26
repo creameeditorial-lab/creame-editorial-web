@@ -1,0 +1,20 @@
+---
+interface Props {
+  src: string;
+  class?: string;
+  ancho?: number;
+  alto?: number;
+}
+
+const { src, class: className = "", ancho, alto } = Astro.props;
+---
+
+<img
+  class:list={["decoracion-flotante", className]}
+  src={src}
+  alt=""
+  width={ancho}
+  height={alto}
+  aria-hidden="true"
+  loading="lazy"
+/>

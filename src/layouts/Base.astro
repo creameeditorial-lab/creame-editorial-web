@@ -1,0 +1,188 @@
+---
+import "../styles/global.css";
+import {
+  correoContacto,
+  navegacion,
+  redesPublicas,
+  rutaActual,
+  sitio,
+  urlAbsoluta,
+} from "../lib/sitio";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+  imagenAlt?: string;
+}
+
+const {
+  titulo,
+  descripcion,
+  imagen = "/imagenes/portada-capy.jpg",
+  imagenAlt = "Portada de Capy: Better Together! / Capy: ¡Juntos es Mejor!",
+} = Astro.props;
+
+const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const correo = correoContacto();
+const redes = redesPublicas();
+const imagenOg = urlAbsoluta(imagen);
+const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={imagenOg} />
+    <meta property="og:image:alt" content={imagenAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenOg} />
+    <link rel="icon" href="/imagenes/favicon-32.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/imagenes/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Nunito+Sans:wght@400;650;750;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="fondo-juego" aria-hidden="true">
+      <span class="mancha mancha-uno"></span>
+      <span class="mancha mancha-dos"></span>
+      <span class="mancha mancha-tres"></span>
+    </div>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="/">
+          <img
+            src="/imagenes/logo-creame-editorial.png"
+            alt="Logo de CreaMe Editorial"
+            width="58"
+            height="58"
+          />
+          <span>CreaMe Editorial</span>
+        </a>
+        <button
+          class="menu-boton"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+        >
+          <span class="icono" aria-hidden="true"></span>
+          Menú
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menú principal">
+          <ul>
+            {
+              navegacion.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={rutaActual(ruta, item.href) ? "page" : undefined}
+                  >
+                    {item.etiqueta}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="contenedor">
+        <div class="cols">
+          <div>
+            <p class="logo-pie">
+              <img
+                src="/imagenes/logo-creame-editorial.png"
+                alt="Logo de CreaMe Editorial"
+                width="84"
+                height="84"
+              />
+            </p>
+            <p>
+              <strong>{sitio.nombre}</strong><br />
+              {sitio.lema}
+            </p>
+          </div>
+          <nav aria-label="Enlaces del pie">
+            <h2>Explora</h2>
+            <ul>
+              <li><a href="/">Inicio</a></li>
+              <li><a href="/libros">Libros y recursos</a></li>
+              <li><a href="/libros/capy">Capy</a></li>
+              <li><a href="/blog">Blog y vlog</a></li>
+              <li><a href="/preguntas">Preguntas frecuentes</a></li>
+              <li><a href="/sobre">Sobre la editorial</a></li>
+              <li><a href="/contacto">Contacto</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2>Contacto</h2>
+            {
+              correo ? (
+                <p>
+                  Escríbenos a <a href={`mailto:${correo}`}>{correo}</a>
+                </p>
+              ) : (
+                <p>
+                  <a href="/contacto">Ir a la página de contacto</a>
+                </p>
+              )
+            }
+            {
+              redes.length > 0 && (
+                <ul>
+                  {redes.map((red) => (
+                    <li>
+                      <a href={red.url} rel="noopener noreferrer">
+                        {red.nombre}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
+          </div>
+        </div>
+        <p class="legal">© {sitio.anio} {sitio.nombre} · {sitio.ciudad}</p>
+      </div>
+    </footer>
+    <script>
+      const boton = document.querySelector(".menu-boton");
+      const menu = document.getElementById("menu-principal");
+      if (boton instanceof HTMLButtonElement && menu) {
+        boton.addEventListener("click", () => {
+          const abierto = boton.getAttribute("aria-expanded") === "true";
+          boton.setAttribute("aria-expanded", String(!abierto));
+          menu.classList.toggle("abierto", !abierto);
+        });
+        document.addEventListener("keydown", (evento) => {
+          if (evento.key === "Escape" && boton.getAttribute("aria-expanded") === "true") {
+            boton.setAttribute("aria-expanded", "false");
+            menu.classList.remove("abierto");
+            boton.focus();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

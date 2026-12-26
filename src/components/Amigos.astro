@@ -1,0 +1,55 @@
+---
+const amigos = [
+  {
+    nombre: "Capy",
+    src: "/imagenes/capy-retrato.png",
+    alt: "Capy, la capibara con mochila y una margarita, de pie en el prado",
+    texto: "Una pequeña capibara con mochila y una margarita.",
+    ancho: 251,
+    alto: 406,
+  },
+  {
+    nombre: "Tone",
+    src: "/imagenes/tone-retrato.png",
+    alt: "Tone, el conejo blanco, sentado entre flores del prado",
+    texto: "El conejo blanco, amigo de Capy.",
+    ancho: 380,
+    alto: 611,
+  },
+  {
+    nombre: "Dany",
+    src: "/imagenes/dany-retrato.png",
+    alt: "Dany, el patito amarillo, de pie en el prado",
+    texto: "El patito amarillo del grupo.",
+    ancho: 357,
+    alto: 666,
+  },
+  {
+    nombre: "Mara",
+    src: "/imagenes/mara-retrato.png",
+    alt: "Mara, la ardilla, sentada en el prado con una bellota",
+    texto: "La ardilla del prado, con una bellota.",
+    ancho: 401,
+    alto: 456,
+  },
+];
+---
+
+<div class="amigos-grid">
+  {
+    amigos.map((amigo) => (
+      <article class="personaje-tarjeta">
+        <img
+          class="personaje-avatar"
+          src={amigo.src}
+          alt={amigo.alt}
+          width={amigo.ancho}
+          height={amigo.alto}
+          loading="lazy"
+        />
+        <h3>{amigo.nombre}</h3>
+        <p>{amigo.texto}</p>
+      </article>
+    ))
+  }
+</div>
