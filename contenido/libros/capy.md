@@ -7,8 +7,8 @@ paginas: 38
 serie: "Capy"
 numero: 1
 personajes: "Capy, Tone, Dany y Mara"
-valores: "Amistad, ayuda mutua, cooperación, empatía, escucha y respeto"
-descripcionCorta: "Cuento bilingüe para colorear sobre la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y el respeto, para niñas y niños desde 3 años."
+valores: "Amistad, ayuda mutua, cooperación, empatía, escucha y gratitud"
+descripcionCorta: "Cuento bilingüe para colorear sobre la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y la gratitud, para niñas y niños desde 3 años."
 portada: "/imagenes/portada-capy.jpg"
 portadaAlt: "Portada de «Capy: Better Together! / Capy: ¡Juntos es Mejor!», tomo bilingüe #1: Capy, la capibara con mochila y una margarita, junto a un conejo, un patito y una ardilla en un prado con flores; Ages / Edad +3"
 orden: 1
@@ -101,7 +101,7 @@ productos:
       alt: "Página para colorear «Try your colors here! / ¡Prueba tus colores aquí!» con seis estrellas grandes de trazo grueso y un lápiz de color"
 preguntas:
   - pregunta: "¿Qué es el libro de Capy?"
-    respuesta: "«Capy: Better Together! / Capy: ¡Juntos es Mejor!» es el tomo bilingüe #1 de Capy, una pequeña capibara con mochila y margarita. Es un libro infantil para colorear, y sus aventuras, junto a sus amigos Tone, Dany y Mara, giran en torno a la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y el respeto."
+    respuesta: "«Capy: Better Together! / Capy: ¡Juntos es Mejor!» es el tomo bilingüe #1 de Capy, una pequeña capibara con mochila y margarita. Es un libro infantil para colorear, y sus aventuras, junto a sus amigos Tone, Dany y Mara, giran en torno a la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y la gratitud."
   - pregunta: "¿Qué formatos y versiones de Capy hay?"
     respuesta: "En Gumroad están publicados el Mini-Cuaderno bilingüe gratis de 7 páginas, el libro para colorear bilingüe en PDF de 38 páginas (USD 6.99), el cuento ilustrado a color (USD 9.99, incluye Cuaderno de Actividades Extra), el Paquete Dúo (USD 11.99) y la licencia de aula (USD 19.99, pack de 3 PDF con Guía Docente). La tapa blanda todavía no tiene enlace de compra."
   - pregunta: "¿En qué formato se entrega?"

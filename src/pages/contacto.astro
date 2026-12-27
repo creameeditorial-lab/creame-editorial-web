@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import CatalogoCapy from "../components/CatalogoCapy.astro";
 import Decoracion from "../components/Decoracion.astro";
 import { conBase, correoContacto, redesPublicas, tiendaOficial } from "../lib/sitio";
 
@@ -17,8 +18,14 @@ const tienda = tiendaOficial();
     <Decoracion src={conBase("/imagenes/flores-rosadas.png")} class="deco-flor deco-flor-der" ancho={219} alto={150} />
     <div class="contenedor dos-col">
       <div>
-        <span class="antetitulo">Contacto</span>
-        <h1>Hablemos de Capy</h1>
+        <span class="antetitulo">
+          <span class="t-es">Contacto</span>
+          <span class="t-en">Contact</span>
+        </span>
+        <h1>
+          <span class="t-es">Hablemos de Capy</span>
+          <span class="t-en">Let's talk about Capy</span>
+        </h1>
         <p>
           Si tienes una pregunta sobre Capy o sobre CreaMe Editorial, empieza por las
           <a href={conBase("/preguntas")}>preguntas frecuentes</a>.
@@ -60,7 +67,7 @@ const tienda = tiendaOficial();
       </div>
       <figure class="figura vineta">
         <img
-          src={conBase("/imagenes/escena-ayuda.png")}
+          src={conBase("/imagenes/escena-ayuda.jpg")}
           alt="Capy y Tone recogen zanahorias en una cesta en el prado, con el sol y una mariposa"
           width="808"
           height="667"
@@ -69,4 +76,5 @@ const tienda = tiendaOficial();
       </figure>
     </div>
   </section>
+  <CatalogoCapy />
 </Base>

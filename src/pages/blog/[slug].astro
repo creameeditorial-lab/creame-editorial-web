@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import CatalogoCapy from "../../components/CatalogoCapy.astro";
 import Decoracion from "../../components/Decoracion.astro";
 import VideoYoutube from "../../components/VideoYoutube.astro";
 import { conBase, videoPublico } from "../../lib/sitio";
@@ -66,4 +67,5 @@ const video = videoPublico(entrada.data.video);
       </div>
     </div>
   </article>
+  <CatalogoCapy />
 </Base>

@@ -1,6 +1,7 @@
 ---
 import { conBase } from "../lib/sitio";
 import Base from "../layouts/Base.astro";
+import CatalogoCapy from "../components/CatalogoCapy.astro";
 import Decoracion from "../components/Decoracion.astro";
 ---
 
@@ -24,7 +25,10 @@ import Decoracion from "../components/Decoracion.astro";
       </div>
       <div>
         <span class="antetitulo">Quito, Ecuador · Desde 2026</span>
-        <h1>Historias para mirar, colorear y conversar</h1>
+        <h1>
+          <span class="t-es">Historias para mirar, colorear y conversar</span>
+          <span class="t-en">Stories to look at, color, and talk about</span>
+        </h1>
         <p>
           CreaMe Editorial es el sello editorial de CreaMe Holding, una marca creativa de Quito,
           Ecuador. Hacemos materiales para familias, cuidadores y docentes que buscan actividades
@@ -65,7 +69,7 @@ import Decoracion from "../components/Decoracion.astro";
         <article class="tarjeta">
           <img class="tarjeta-icono" src={conBase("/imagenes/linea-mara.png")} alt="" width="72" height="82" aria-hidden="true" />
           <h3>Amistad y cooperación</h3>
-          <p>Las historias celebran la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y el respeto.</p>
+          <p>Las historias celebran la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y la gratitud.</p>
         </article>
         <article class="tarjeta">
           <img class="tarjeta-icono" src={conBase("/imagenes/lapiz-color.png")} alt="" width="56" height="69" aria-hidden="true" />
@@ -92,8 +96,8 @@ import Decoracion from "../components/Decoracion.astro";
         <h2>El primer título y lo que sigue</h2>
         <p>
           Nuestro primer título es «Capy: Better Together! / Capy: ¡Juntos es Mejor!», un libro
-          bilingüe sobre la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y el
-          respeto. El libro para colorear tiene trazos gruesos y áreas amplias. También hay un
+          bilingüe sobre la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y la
+          gratitud. El libro para colorear tiene trazos gruesos y áreas amplias. También hay un
           cuento ilustrado a todo color, un paquete dúo y una licencia de aula. El plan es seguir
           con una serie de Capy: libros, cuentos y videos.
         </p>
@@ -115,4 +119,5 @@ import Decoracion from "../components/Decoracion.astro";
       </div>
     </div>
   </section>
+  <CatalogoCapy />
 </Base>

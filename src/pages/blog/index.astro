@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import CatalogoCapy from "../../components/CatalogoCapy.astro";
 import Decoracion from "../../components/Decoracion.astro";
 import VideoYoutube from "../../components/VideoYoutube.astro";
 import { conBase, videoPublico } from "../../lib/sitio";
@@ -43,7 +44,10 @@ const videos = entradas
       <div class="encabezado-ilustrado">
         <div>
           <span class="antetitulo">Blog y vlog</span>
-          <h1>Ideas y actividades con Capy</h1>
+          <h1>
+            <span class="t-es">Ideas y actividades con Capy</span>
+            <span class="t-en">Ideas and activities with Capy</span>
+          </h1>
           <p class="lectura">
             En nuestro blog compartimos actividades, ideas para el aula y la historia detrás de Capy.
           </p>
@@ -120,4 +124,5 @@ const videos = entradas
       }
     </div>
   </section>
+  <CatalogoCapy />
 </Base>

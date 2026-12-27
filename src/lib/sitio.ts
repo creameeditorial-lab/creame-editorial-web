@@ -139,12 +139,12 @@ export function videoPublico(clave: string | undefined | null): {
 }
 
 export const navegacion = [
-  { href: "/", etiqueta: "Inicio" },
-  { href: "/colorear", etiqueta: "Colorear" },
-  { href: "/libros", etiqueta: "Libros y recursos" },
-  { href: "/blog", etiqueta: "Blog y vlog" },
-  { href: "/sobre", etiqueta: "Sobre la editorial" },
-  { href: "/contacto", etiqueta: "Contacto" },
+  { href: "/", etiquetaEs: "Inicio", etiquetaEn: "Home" },
+  { href: "/colorear", etiquetaEs: "Colorear", etiquetaEn: "Color" },
+  { href: "/libros", etiquetaEs: "Libros y recursos", etiquetaEn: "Books and resources" },
+  { href: "/blog", etiquetaEs: "Blog y vlog", etiquetaEn: "Blog and vlog" },
+  { href: "/sobre", etiquetaEs: "Sobre la editorial", etiquetaEn: "About the publisher" },
+  { href: "/contacto", etiquetaEs: "Contacto", etiquetaEn: "Contact" },
 ] as const;
 
 export function rutaActual(pathname: string, href: string): boolean {

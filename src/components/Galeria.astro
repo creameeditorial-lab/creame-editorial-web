@@ -21,7 +21,7 @@ const muestrasConBase = muestras.map((muestra) => ({
 
 {
   muestras.length > 0 && (
-    <div class="galeria" id={id}>
+    <div class="galeria" id={id} data-galeria>
       {muestrasConBase.map((muestra, indice) => (
         <figure class:list={["figura", indice === 0 && muestrasConBase.length !== 2 && "principal"]}>
           <button
@@ -45,30 +45,43 @@ const muestrasConBase = muestras.map((muestra) => ({
     <button class="cerrar-dialogo" type="button" data-cerrar-dialogo aria-label="Cerrar imagen ampliada">
       ×
     </button>
-    <img alt="Imagen ampliada de la muestra" />
   </div>
 </dialog>
 
 <script>
   const dialogo = document.getElementById("dialogo-muestra");
-  const imagen = dialogo?.querySelector("img");
+  const caja = dialogo?.querySelector(".dialogo-caja");
   const cerrar = dialogo?.querySelector("[data-cerrar-dialogo]");
+
+  function limpiarImagen() {
+    caja?.querySelector("[data-dialogo-imagen]")?.remove();
+  }
+
+  function cerrarDialogo() {
+    if (!(dialogo instanceof HTMLDialogElement)) return;
+    dialogo.close();
+    limpiarImagen();
+  }
 
   document.querySelectorAll("[data-ampliar]").forEach((boton) => {
     boton.addEventListener("click", () => {
-      if (!(dialogo instanceof HTMLDialogElement) || !(imagen instanceof HTMLImageElement)) return;
+      if (!(dialogo instanceof HTMLDialogElement) || !(caja instanceof HTMLElement)) return;
       if (!(boton instanceof HTMLElement)) return;
-      imagen.src = boton.dataset.src ?? "";
+      const src = boton.dataset.src ?? "";
+      if (!src) return;
+      limpiarImagen();
+      const imagen = document.createElement("img");
+      imagen.dataset.dialogoImagen = "true";
+      imagen.src = src;
       imagen.alt = boton.dataset.alt ?? "";
+      caja.append(imagen);
       dialogo.showModal();
     });
   });
 
-  cerrar?.addEventListener("click", () => {
-    if (dialogo instanceof HTMLDialogElement) dialogo.close();
-  });
-
+  cerrar?.addEventListener("click", cerrarDialogo);
+  dialogo?.addEventListener("close", limpiarImagen);
   dialogo?.addEventListener("click", (evento) => {
-    if (evento.target === dialogo && dialogo instanceof HTMLDialogElement) dialogo.close();
+    if (evento.target === dialogo) cerrarDialogo();
   });
 </script>

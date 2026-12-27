@@ -1,6 +1,7 @@
 ---
 import { conBase } from "../lib/sitio";
 import Base from "../layouts/Base.astro";
+import CatalogoCapy from "../components/CatalogoCapy.astro";
 import Decoracion from "../components/Decoracion.astro";
 ---
 
@@ -13,7 +14,10 @@ import Decoracion from "../components/Decoracion.astro";
     <Decoracion src={conBase("/imagenes/flores-rosadas.png")} class="deco-flor deco-flor-izq" ancho={219} alto={150} />
     <div class="contenedor dos-col">
       <div class="lectura">
-        <h1>No encontramos esa página</h1>
+        <h1>
+          <span class="t-es">No encontramos esa página</span>
+          <span class="t-en">We could not find that page</span>
+        </h1>
         <p>Puedes volver al inicio o conocer el libro de Capy.</p>
         <div class="botones">
           <a class="boton boton-principal" href={conBase("/")}>Ir al inicio</a>
@@ -32,4 +36,5 @@ import Decoracion from "../components/Decoracion.astro";
       </figure>
     </div>
   </section>
+  <CatalogoCapy />
 </Base>

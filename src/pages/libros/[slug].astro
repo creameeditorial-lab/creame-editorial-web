@@ -5,8 +5,9 @@ import Adorno from "../../components/Adorno.astro";
 import Amigos from "../../components/Amigos.astro";
 import Decoracion from "../../components/Decoracion.astro";
 import Galeria from "../../components/Galeria.astro";
-import BotonCompra from "../../components/BotonCompra.astro";
-import { conBase, enlaceCompra, enlaceSeguro, sitio, tieneTexto, texto, tiendaOficial } from "../../lib/sitio";
+import ProductosCapy from "../../components/ProductosCapy.astro";
+import CodigosQr from "../../components/CodigosQr.astro";
+import { conBase, enlaceSeguro, sitio, tiendaOficial } from "../../lib/sitio";
 
 export async function getStaticPaths() {
   const libros = await getCollection("libros", ({ data }) => data.publicado);
@@ -20,19 +21,7 @@ const { libro } = Astro.props;
 const { Content } = await render(libro);
 const muestraDescarga = enlaceSeguro(sitio.muestraDescarga);
 const tienda = tiendaOficial();
-const productos = libro.data.productos.map((producto) => ({
-  ...producto,
-  href: enlaceCompra(producto.id, producto.enlaceCompra),
-  precioVisible: tieneTexto(producto.precio) ? producto.precio?.trim() : "",
-  plataforma: texto(producto.plataforma),
-}));
-const hayCompra = productos.some((producto) => producto.href);
-
-function textoCompra(plataforma: string, textoBoton?: string): string {
-  if (texto(textoBoton)) return texto(textoBoton);
-  if (plataforma) return `Comprar en ${plataforma}`;
-  return "Comprar";
-}
+const hayCompra = true;
 ---
 
 <Base
@@ -88,38 +77,18 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
   <section class="seccion fondo-suave" id="formatos">
     <Decoracion src={conBase("/imagenes/flores-prado.png")} class="deco-flor deco-flor-izq" ancho={424} alto={334} />
     <div class="contenedor">
-      <h2 class="centrado">Formatos y versiones</h2>
+      <h2 class="centrado">
+        <span class="t-es">Formatos y versiones</span>
+        <span class="t-en">Formats and editions</span>
+      </h2>
       <p class="centrado lectura" style="margin-inline:auto">
-        Elige la versión de este libro. Las versiones publicadas se compran o se descargan en Gumroad.
-        Si una versión todavía no tiene enlace de compra, verás la insignia Próximamente.
+        <span class="t-es">Elige la versión de este libro. Las versiones publicadas se compran o se descargan en Gumroad.</span>
+        <span class="t-en">Choose an edition of this book. Published editions are bought or downloaded on Gumroad.</span>
       </p>
-      <div class="opciones">
-        {
-          productos.map((producto) => (
-            <article class="opcion">
-              {producto.imagen && (
-                <img src={conBase(producto.imagen.src)} alt={producto.imagen.alt} />
-              )}
-              <h3>{producto.nombre}</h3>
-              {producto.detalle && <p>{producto.detalle}</p>}
-              {producto.paginas && <p class="meta">{producto.paginas} páginas</p>}
-              {tieneTexto(producto.formato) && <p class="meta">{producto.formato}</p>}
-              {producto.precioVisible && <p class="precio">{producto.precioVisible}</p>}
-              {tieneTexto(producto.nota) && <p class="nota-oferta">{producto.nota}</p>}
-              <div class="botones">
-                {producto.href ? (
-                  <BotonCompra
-                    href={producto.href}
-                    texto={textoCompra(producto.plataforma, producto.textoBoton)}
-                  />
-                ) : (
-                  <span class="insignia-proximamente">Próximamente</span>
-                )}
-              </div>
-            </article>
-          ))
-        }
-      </div>
+      <ProductosCapy />
+      <p class="centrado nota" style="margin-top:1.2rem">
+        Libro para colorear en tapa blanda: <span class="insignia-proximamente">Próximamente</span>
+      </p>
       {
         tienda && (
           <p class="centrado" style="margin-top:1.4rem">
@@ -157,7 +126,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
       <div class="escena-doble">
         <figure class="figura">
           <img
-            src={conBase("/imagenes/escena-ayuda.png")}
+            src={conBase("/imagenes/escena-ayuda.jpg")}
             alt="Capy y Tone recogen zanahorias en una cesta en el prado, con el sol y una mariposa"
             width="808"
             height="667"
@@ -167,7 +136,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
         </figure>
         <figure class="figura">
           <img
-            src={conBase("/imagenes/escena-ohno.png")}
+            src={conBase("/imagenes/escena-ohno.jpg")}
             alt="Página para colorear de Capy y Tone junto a una cesta de zanahorias volcada"
             width="808"
             height="667"
@@ -259,4 +228,6 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
       </section>
     )
   }
+
+  <CodigosQr />
 </Base>

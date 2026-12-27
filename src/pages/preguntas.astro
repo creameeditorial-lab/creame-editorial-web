@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import CatalogoCapy from "../components/CatalogoCapy.astro";
 import Decoracion from "../components/Decoracion.astro";
 import { conBase, correoContacto } from "../lib/sitio";
 
@@ -21,7 +22,10 @@ const correo = correoContacto();
     <div class="contenedor">
       <div class="encabezado-ilustrado">
         <div class="lectura">
-          <h1>Preguntas frecuentes</h1>
+          <h1>
+            <span class="t-es">Preguntas frecuentes</span>
+            <span class="t-en">Frequently asked questions</span>
+          </h1>
           <p>
             Aquí respondemos las dudas más comunes sobre Capy, el tomo bilingüe #1, en su libro para
             colorear y su cuento ilustrado a color.
@@ -61,4 +65,5 @@ const correo = correoContacto();
       </div>
     </div>
   </section>
+  <CatalogoCapy />
 </Base>

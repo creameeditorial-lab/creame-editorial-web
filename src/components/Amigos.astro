@@ -3,36 +3,52 @@ import { conBase } from "../lib/sitio";
 
 const amigos = [
   {
+    id: "capy",
     nombre: "Capy",
     src: "/imagenes/capy-retrato.png",
-    alt: "Capy, la capibara con mochila y una margarita, de pie en el prado",
-    texto: "Una pequeña capibara con mochila y una margarita.",
-    ancho: 251,
-    alto: 406,
+    alt: "Capy, la capibara con mochila y una margarita, de cuerpo entero",
+    valorEs: "Amistad",
+    valorEn: "Friendship",
+    bioEs: "Una pequeña capibara con mochila y una margarita. Invita a mirar, compartir y quedarse cerca de los amigos.",
+    bioEn: "A little capybara with a backpack and a daisy. She invites children to look, share, and stay close to friends.",
+    ancho: 783,
+    alto: 1256,
   },
   {
+    id: "tone",
     nombre: "Tone",
     src: "/imagenes/tone-retrato.png",
-    alt: "Tone, el conejo blanco, sentado entre flores del prado",
-    texto: "El conejo blanco, amigo de Capy.",
-    ancho: 380,
-    alto: 611,
+    alt: "Tone, el conejo blanco, de cuerpo entero",
+    valorEs: "Cooperación",
+    valorEn: "Cooperation",
+    bioEs: "El conejo blanco del grupo. Con Tone, las niñas y los niños conversan sobre ayudarse y hacer las cosas juntos.",
+    bioEn: "The group's white bunny. With Tone, children talk about helping one another and doing things together.",
+    ancho: 610,
+    alto: 930,
   },
   {
+    id: "dany",
     nombre: "Dany",
-    src: "/imagenes/dany-retrato.png",
-    alt: "Dany, el patito amarillo, de pie en el prado",
-    texto: "El patito amarillo del grupo.",
-    ancho: 357,
-    alto: 666,
+    src: "/imagenes/dany-retrato.jpg",
+    alt: "Dany, el patito amarillo, completo en el prado",
+    valorEs: "Curiosidad",
+    valorEn: "Curiosity",
+    bioEs: "El patito amarillo, siempre atento. Dany anima a preguntar, observar y descubrir el prado con calma.",
+    bioEn: "The yellow duckling, always alert. Dany encourages asking, noticing, and exploring the meadow calmly.",
+    ancho: 196,
+    alto: 492,
   },
   {
+    id: "mara",
     nombre: "Mara",
     src: "/imagenes/mara-retrato.png",
-    alt: "Mara, la ardilla, sentada en el prado con una bellota",
-    texto: "La ardilla del prado, con una bellota.",
-    ancho: 401,
-    alto: 456,
+    alt: "Mara, la ardilla, de cuerpo entero con una bellota",
+    valorEs: "Empatía",
+    valorEn: "Empathy",
+    bioEs: "La ardilla del prado, con una bellota. Mara ayuda a nombrar lo que siente cada amigo y a escuchar con cariño.",
+    bioEn: "The meadow squirrel, holding an acorn. Mara helps children name feelings and listen with care.",
+    ancho: 599,
+    alto: 681,
   },
 ];
 ---
@@ -40,17 +56,34 @@ const amigos = [
 <div class="amigos-grid">
   {
     amigos.map((amigo) => (
-      <article class="personaje-tarjeta">
-        <img
-          class="personaje-avatar"
-          src={conBase(amigo.src)}
-          alt={amigo.alt}
-          width={amigo.ancho}
-          height={amigo.alto}
-          loading="lazy"
-        />
-        <h3>{amigo.nombre}</h3>
-        <p>{amigo.texto}</p>
+      <article class="personaje-tarjeta" data-revelar data-personaje={amigo.id}>
+        <button class="personaje-boton" type="button" aria-expanded="false" aria-controls={`bio-${amigo.id}`}>
+          <span class="personaje-retrato">
+            <img
+              class="personaje-avatar"
+              src={conBase(amigo.src)}
+              alt={amigo.alt}
+              width={amigo.ancho}
+              height={amigo.alto}
+              loading="lazy"
+            />
+          </span>
+          <span class="insignia-valor">
+            <span class="t-es">{amigo.valorEs}</span>
+            <span class="t-en">{amigo.valorEn}</span>
+          </span>
+          <h3>{amigo.nombre}</h3>
+          <span class="personaje-pista">
+            <span class="t-es">Toca para conocerle</span>
+            <span class="t-en">Tap to meet them</span>
+          </span>
+        </button>
+        <div class="personaje-bio" id={`bio-${amigo.id}`} hidden>
+          <p>
+            <span class="t-es">{amigo.bioEs}</span>
+            <span class="t-en">{amigo.bioEn}</span>
+          </p>
+        </div>
       </article>
     ))
   }

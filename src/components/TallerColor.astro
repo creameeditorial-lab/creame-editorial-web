@@ -7,58 +7,136 @@ interface Props {
 
 const { id = "taller-color" } = Astro.props;
 
-const colores = [
-  { valor: "#f35547", nombre: "Rojo" },
-  { valor: "#ff9638", nombre: "Naranja" },
-  { valor: "#ffce22", nombre: "Amarillo" },
-  { valor: "#5cbd6c", nombre: "Verde" },
-  { valor: "#75cdfb", nombre: "Celeste" },
-  { valor: "#5360ed", nombre: "Azul" },
-  { valor: "#bd82ea", nombre: "Lila" },
-  { valor: "#df9d60", nombre: "Marrón" },
+const coloresBase = [
+  { valor: "#f35547", nombreEs: "Rojo", nombreEn: "Red" },
+  { valor: "#ff7a3d", nombreEs: "Coral", nombreEn: "Coral" },
+  { valor: "#ff9638", nombreEs: "Naranja", nombreEn: "Orange" },
+  { valor: "#ffce22", nombreEs: "Amarillo", nombreEn: "Yellow" },
+  { valor: "#8fd14f", nombreEs: "Lima", nombreEn: "Lime" },
+  { valor: "#5cbd6c", nombreEs: "Verde", nombreEn: "Green" },
+  { valor: "#75cdfb", nombreEs: "Celeste", nombreEn: "Sky" },
+  { valor: "#5360ed", nombreEs: "Azul", nombreEn: "Blue" },
+  { valor: "#bd82ea", nombreEs: "Lila", nombreEn: "Lilac" },
+  { valor: "#f4a0c0", nombreEs: "Rosa", nombreEn: "Pink" },
+  { valor: "#df9d60", nombreEs: "Marrón", nombreEn: "Brown" },
+  { valor: "#fff7ea", nombreEs: "Crema", nombreEn: "Cream" },
+] as const;
+
+const coloresExtra = [
+  "#e23b4a", "#ffb3a7", "#ffd1a8", "#ffe58a", "#f6e27a", "#d4ef8a",
+  "#2f9e6b", "#1f7a62", "#b7e3d4", "#9ad7ef", "#3d7dca", "#2b3f8f",
+  "#7a5cff", "#d7b6f2", "#f7c6d8", "#c45b7a", "#a86b3c", "#8b5a3c",
+  "#f0d2b0", "#c9a27a", "#f3e6d4", "#ffffff", "#6b7280", "#332419",
 ] as const;
 ---
 
 <div class="taller-color" data-taller-color id={id}>
+  <div class="taller-modos" role="group" aria-label="Modo de pintura / Paint mode">
+    <button type="button" data-modo="relleno" aria-pressed="true">
+      <span class="t-es">Bote de pintura</span>
+      <span class="t-en">Paint bucket</span>
+    </button>
+    <button type="button" data-modo="pincel" aria-pressed="false">
+      <span class="t-es">Pincel libre</span>
+      <span class="t-en">Free brush</span>
+    </button>
+    <button type="button" data-modo="borrador" aria-pressed="false">
+      <span class="t-es">Borrador</span>
+      <span class="t-en">Eraser</span>
+    </button>
+  </div>
+
   <div class="taller-papel">
     <img
       data-taller-imagen
-      src={conBase("/imagenes/taller-colorear-oh-no.jpg")}
+      src={conBase("/imagenes/taller-colorear-oh-no.png")}
       alt="Página para colorear: Capy y Tone frente a una cesta de zanahorias volcada, con el sol, nubes, un árbol y flores"
       width="550"
       height="644"
     />
+    <canvas data-taller-pintura width="550" height="644" aria-hidden="true"></canvas>
     <canvas
       data-taller-lienzo
       width="550"
       height="644"
-      aria-label="Página para colorear de Capy y Tone. Elige un color y toca una zona del dibujo."
+      aria-label="Página para colorear de Capy y Tone. Elige un color y pinta la zona que quieras."
     ></canvas>
   </div>
-  <div class="taller-paleta" data-taller-paleta role="group" aria-label="Paleta de colores">
+
+  <div class="taller-pinceles" data-taller-pinceles hidden>
+    <span class="taller-etiqueta">
+      <span class="t-es">Tamaño</span>
+      <span class="t-en">Size</span>
+    </span>
+    <button type="button" data-grosor="6" aria-pressed="false">
+      <span class="t-es">Pequeño</span>
+      <span class="t-en">Small</span>
+    </button>
+    <button type="button" data-grosor="14" aria-pressed="true">
+      <span class="t-es">Mediano</span>
+      <span class="t-en">Medium</span>
+    </button>
+    <button type="button" data-grosor="28" aria-pressed="false">
+      <span class="t-es">Grande</span>
+      <span class="t-en">Large</span>
+    </button>
+  </div>
+
+  <div class="taller-acciones">
+    <button type="button" data-taller-deshacer disabled>
+      <span class="t-es">Deshacer</span>
+      <span class="t-en">Undo</span>
+    </button>
+    <button type="button" data-taller-rehacer disabled>
+      <span class="t-es">Rehacer</span>
+      <span class="t-en">Redo</span>
+    </button>
+    <button type="button" data-taller-reiniciar disabled>
+      <span class="t-es">Limpiar</span>
+      <span class="t-en">Reset</span>
+    </button>
+    <button type="button" data-taller-descargar>
+      <span class="t-es">Descargar mi dibujo</span>
+      <span class="t-en">Download my drawing</span>
+    </button>
+  </div>
+
+  <div class="taller-paleta" data-taller-paleta role="group" aria-label="Paleta de colores / Color palette">
     {
-      colores.map((color) => (
+      coloresBase.map((color, indice) => (
         <button
           type="button"
           data-color
           style={`--c:${color.valor}`}
-          aria-label={color.nombre}
-          aria-pressed="false"
+          aria-label={`${color.nombreEs} / ${color.nombreEn}`}
+          aria-pressed={indice === 0 ? "true" : "false"}
         />
       ))
     }
-    <button type="button" data-taller-deshacer aria-label="Deshacer" disabled>
-      <svg class="taller-icono" aria-hidden="true" viewBox="0 0 24 24">
-        <path d="M4 10q3-6 10-5a8 8 0 1 1-8 13M4 4v6h6"></path>
-      </svg>
-    </button>
-    <button type="button" data-taller-reiniciar aria-label="Empezar de nuevo" disabled>
-      <svg class="taller-icono" aria-hidden="true" viewBox="0 0 24 24">
-        <path d="M4 7h16M9 7V5h6v2M8 7l1 13h6l1-13"></path>
-      </svg>
-    </button>
   </div>
-  <p class="taller-pista">Toca cada color y mira cómo se pinta Capy</p>
+
+  <button class="taller-mas" type="button" data-taller-mas aria-expanded="false" aria-controls={`${id}-mas`}>
+    <span class="t-es">Más colores ▾</span>
+    <span class="t-en">More colors ▾</span>
+  </button>
+
+  <div class="taller-paleta-extra" id={`${id}-mas`} data-taller-extra hidden>
+    {
+      coloresExtra.map((color) => (
+        <button type="button" data-color data-extra style={`--c:${color}`} aria-label={color} aria-pressed="false" />
+      ))
+    }
+    <label class="taller-custom">
+      <span class="t-es">Otro color</span>
+      <span class="t-en">Any color</span>
+      <input type="color" value="#c4a265" data-taller-custom aria-label="Elegir cualquier color / Pick any color" />
+    </label>
+  </div>
+
+  <p class="taller-pista">
+    <span class="t-es">Elige un color y luego toca el dibujo. El color no se pinta solo.</span>
+    <span class="t-en">Pick a color, then tap the drawing. Colors never paint by themselves.</span>
+  </p>
 </div>
 
 <script>
