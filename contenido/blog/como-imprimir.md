@@ -15,7 +15,7 @@ El libro de Capy es un PDF imprimible de 38 páginas. Eso significa que lo recib
 
 Cuando compres el libro para colorear en PDF, guarda el archivo en una carpeta fácil de encontrar en tu computadora, tablet o celular.
 
-Si todavía no tienes el libro, puedes empezar mirando la [muestra de Capy](/libros/capy#muestra).
+Si todavía no tienes el libro, puedes empezar mirando la [muestra de Capy](/creame-editorial-web/libros/capy#muestra).
 
 ## 2. Abre el PDF
 
@@ -40,4 +40,4 @@ Mientras colorean, conversen sobre lo que pasa en la escena: qué hacen Capy y s
 
 ## ¿Alguna duda?
 
-Consulta las [preguntas frecuentes](/preguntas) o visita la página de [contacto](/contacto).
+Consulta las [preguntas frecuentes](/creame-editorial-web/preguntas) o visita la página de [contacto](/creame-editorial-web/contacto).

@@ -170,6 +170,21 @@ git push
 
 La carpeta `gumroad-y-qr/` guarda copias de la landing del mini-cuaderno, la landing del libro para colorear, el bloque de códigos QR para WordPress y los SVG de los QR. Esos archivos no forman parte de las páginas públicas del sitio. El PDF completo de los libros no se guarda en este repositorio.
 
-## Publicación
+## Publicación en GitHub Pages
 
-La publicación pública la decides tú. Esta primera versión está pensada para revisarse en privado, en celular y en escritorio, antes de abrirla.
+El sitio está preparado para publicarse en:
+
+[https://creameeditorial-lab.github.io/creame-editorial-web/](https://creameeditorial-lab.github.io/creame-editorial-web/)
+
+`astro.config.mjs` usa `site: "https://creameeditorial-lab.github.io"` y `base: "/creame-editorial-web"`. Los enlaces internos y las imágenes se generan con ese prefijo.
+
+El flujo `.github/workflows/deploy.yml` construye y publica el sitio al hacer push a `main`, o de forma manual con **workflow_dispatch**. En GitHub, abre **Settings → Pages** y elige **GitHub Actions** como fuente.
+
+Para revisar la versión con el mismo prefijo en tu computadora:
+
+```bash
+npm run build
+npm run preview
+```
+
+Luego abre `http://localhost:4321/creame-editorial-web/`.

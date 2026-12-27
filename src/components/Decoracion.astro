@@ -1,4 +1,6 @@
 ---
+import { conBase } from "../lib/sitio";
+
 interface Props {
   src: string;
   class?: string;
@@ -11,7 +13,7 @@ const { src, class: className = "", ancho, alto } = Astro.props;
 
 <img
   class:list={["decoracion-flotante", className]}
-  src={src}
+  src={conBase(src)}
   alt=""
   width={ancho}
   height={alto}

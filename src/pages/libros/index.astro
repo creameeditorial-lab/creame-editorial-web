@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Amigos from "../../components/Amigos.astro";
 import Decoracion from "../../components/Decoracion.astro";
-import { enlaceProducto, tiendaOficial } from "../../lib/sitio";
+import { conBase, enlaceProducto, tiendaOficial } from "../../lib/sitio";
 
 const libros = (await getCollection("libros", ({ data }) => data.publicado)).sort(
   (a, b) => a.data.orden - b.data.orden,
@@ -18,9 +18,9 @@ const tienda = tiendaOficial();
   descripcion="Catálogo de CreaMe Editorial: libros y recursos creativos para niñas y niños desde 3 años."
 >
   <section class="seccion">
-    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
-    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
-    <Decoracion src="/imagenes/lapiz-color.png" class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
+    <Decoracion src={conBase("/imagenes/mariposa-rosa.png")} class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src={conBase("/imagenes/flores-prado.png")} class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <Decoracion src={conBase("/imagenes/lapiz-color.png")} class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
     <div class="contenedor">
       <span class="antetitulo">Catálogo</span>
       <h1>Libros y recursos</h1>
@@ -29,18 +29,18 @@ const tienda = tiendaOficial();
         y las opciones disponibles.
       </p>
       <div class="fila-insignias" aria-hidden="true">
-        <img src="/imagenes/linea-capy.png" alt="" width="62" height="93" />
-        <img src="/imagenes/linea-tone.png" alt="" width="62" height="77" />
-        <img src="/imagenes/linea-dany.png" alt="" width="48" height="67" />
-        <img src="/imagenes/linea-mara.png" alt="" width="58" height="66" />
-        <img src="/imagenes/lapiz-color.png" alt="" width="42" height="52" />
+        <img src={conBase("/imagenes/linea-capy.png")} alt="" width="62" height="93" />
+        <img src={conBase("/imagenes/linea-tone.png")} alt="" width="62" height="77" />
+        <img src={conBase("/imagenes/linea-dany.png")} alt="" width="48" height="67" />
+        <img src={conBase("/imagenes/linea-mara.png")} alt="" width="58" height="66" />
+        <img src={conBase("/imagenes/lapiz-color.png")} alt="" width="42" height="52" />
       </div>
       <div class="tres-col" style="margin-top:1.6rem">
         {
           libros.map((libro) => (
             <article class="tarjeta">
-              <a href={`/libros/${libro.id}`}>
-                <img src={libro.data.portada} alt={libro.data.portadaAlt} />
+              <a href={conBase(`/libros/${libro.id}`)}>
+                <img src={conBase(libro.data.portada)} alt={libro.data.portadaAlt} />
               </a>
               {libro.data.serie && (
                 <span class="categoria">
@@ -49,7 +49,7 @@ const tienda = tiendaOficial();
                 </span>
               )}
               <h2 style="font-size:1.25rem">
-                <a href={`/libros/${libro.id}`}>{libro.data.titulo}</a>
+                <a href={conBase(`/libros/${libro.id}`)}>{libro.data.titulo}</a>
               </h2>
               <p>{libro.data.descripcionCorta}</p>
               {libro.data.edad && <p class="meta">{libro.data.edad}</p>}
@@ -58,7 +58,7 @@ const tienda = tiendaOficial();
                   {libro.data.productos.map((producto) => producto.nombre).join(" · ")}
                 </p>
               )}
-              <a class="enlace-tarjeta" href={`/libros/${libro.id}#formatos`}>Ver formatos y versiones →</a>
+              <a class="enlace-tarjeta" href={conBase(`/libros/${libro.id}#formatos`)}>Ver formatos y versiones →</a>
               {libro.id === "capy" && (
                 <div class="botones" style="margin-top:0.9rem">
                   {enlaceMini && (
@@ -71,7 +71,7 @@ const tienda = tiendaOficial();
                       Comprar el libro en Gumroad
                     </a>
                   )}
-                  <a class="boton boton-secundario" href="/colorear">Colorea con Capy en línea</a>
+                  <a class="boton boton-secundario" href={conBase("/colorear")}>Colorea con Capy en línea</a>
                 </div>
               )}
             </article>
@@ -92,7 +92,7 @@ const tienda = tiendaOficial();
       <Amigos />
       <figure class="figura banner-ilustrado">
         <img
-          src="/imagenes/amigos-prado.jpg"
+          src={conBase("/imagenes/amigos-prado.jpg")}
           alt="Capy, Tone, Dany y Mara juntos en el prado, entre flores y mariposas"
           width="1280"
           height="759"

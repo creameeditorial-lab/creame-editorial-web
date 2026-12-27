@@ -1,10 +1,12 @@
 ---
 import "../styles/global.css";
 import {
+  conBase,
   correoContacto,
   navegacion,
   redesPublicas,
   rutaActual,
+  rutaSinBase,
   sitio,
   tiendaOficial,
   urlAbsoluta,
@@ -24,7 +26,7 @@ const {
   imagenAlt = "Portada de Capy: Better Together! / Capy: ¡Juntos es Mejor!",
 } = Astro.props;
 
-const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const ruta = rutaSinBase(Astro.url.pathname).replace(/\/$/, "") || "/";
 const correo = correoContacto();
 const redes = redesPublicas();
 const tienda = tiendaOficial();
@@ -51,9 +53,9 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
     <meta name="twitter:title" content={titulo} />
     <meta name="twitter:description" content={descripcion} />
     <meta name="twitter:image" content={imagenOg} />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="icon" href="/imagenes/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/imagenes/apple-touch-icon.png" />
+    <link rel="icon" href={conBase("/favicon.png")} type="image/png" />
+    <link rel="icon" href={conBase("/imagenes/favicon-32.png")} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={conBase("/imagenes/apple-touch-icon.png")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -70,9 +72,9 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <header class="cabecera">
       <div class="contenedor">
-        <a class="marca" href="/">
+        <a class="marca" href={conBase("/")}>
           <img
-            src="/imagenes/logo-creame-editorial.png"
+            src={conBase("/imagenes/logo-creame-editorial.png")}
             alt="Logo de CreaMe Editorial"
             width="58"
             height="58"
@@ -94,7 +96,7 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
               navegacion.map((item) => (
                 <li>
                   <a
-                    href={item.href}
+                    href={conBase(item.href)}
                     aria-current={rutaActual(ruta, item.href) ? "page" : undefined}
                   >
                     {item.etiqueta}
@@ -115,7 +117,7 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
           <div>
             <p class="logo-pie">
               <img
-                src="/imagenes/logo-creame-editorial.png"
+                src={conBase("/imagenes/logo-creame-editorial.png")}
                 alt="Logo de CreaMe Editorial"
                 width="84"
                 height="84"
@@ -129,14 +131,14 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
           <nav aria-label="Enlaces del pie">
             <h2>Explora</h2>
             <ul>
-              <li><a href="/">Inicio</a></li>
-              <li><a href="/colorear">Colorear con Capy</a></li>
-              <li><a href="/libros">Libros y recursos</a></li>
-              <li><a href="/libros/capy">Capy</a></li>
-              <li><a href="/blog">Blog y vlog</a></li>
-              <li><a href="/preguntas">Preguntas frecuentes</a></li>
-              <li><a href="/sobre">Sobre la editorial</a></li>
-              <li><a href="/contacto">Contacto</a></li>
+              <li><a href={conBase("/")}>Inicio</a></li>
+              <li><a href={conBase("/colorear")}>Colorear con Capy</a></li>
+              <li><a href={conBase("/libros")}>Libros y recursos</a></li>
+              <li><a href={conBase("/libros/capy")}>Capy</a></li>
+              <li><a href={conBase("/blog")}>Blog y vlog</a></li>
+              <li><a href={conBase("/preguntas")}>Preguntas frecuentes</a></li>
+              <li><a href={conBase("/sobre")}>Sobre la editorial</a></li>
+              <li><a href={conBase("/contacto")}>Contacto</a></li>
             </ul>
           </nav>
           <div>
@@ -148,7 +150,7 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
                 </p>
               ) : (
                 <p>
-                  <a href="/contacto">Ir a la página de contacto</a>
+                  <a href={conBase("/contacto")}>Ir a la página de contacto</a>
                 </p>
               )
             }

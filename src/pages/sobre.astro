@@ -1,4 +1,5 @@
 ---
+import { conBase } from "../lib/sitio";
 import Base from "../layouts/Base.astro";
 import Decoracion from "../components/Decoracion.astro";
 ---
@@ -6,16 +7,16 @@ import Decoracion from "../components/Decoracion.astro";
 <Base
   titulo="Sobre la editorial | CreaMe Editorial"
   descripcion="CreaMe Editorial es el sello editorial de CreaMe Holding, en Quito, Ecuador. Crea materiales para familias, cuidadores y docentes de niñas y niños de 3 a 7 años."
-  imagen="/imagenes/logo-creame-editorial.png"
+  imagen={conBase("/imagenes/logo-creame-editorial.png")}
   imagenAlt="Logo de CreaMe Editorial"
 >
   <section class="seccion">
-    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
-    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <Decoracion src={conBase("/imagenes/mariposa-rosa.png")} class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src={conBase("/imagenes/flores-prado.png")} class="deco-flor deco-flor-izq" ancho={424} alto={334} />
     <div class="contenedor dos-col invertida">
       <div class="logo-marco">
         <img
-          src="/imagenes/logo-creame-editorial.png"
+          src={conBase("/imagenes/logo-creame-editorial.png")}
           alt="Logo de CreaMe Editorial"
           width="220"
           height="220"
@@ -44,17 +45,17 @@ import Decoracion from "../components/Decoracion.astro";
   </section>
 
   <section class="seccion">
-    <Decoracion src="/imagenes/linea-sol.png" class="deco-linea deco-sol" ancho={58} alto={63} />
+    <Decoracion src={conBase("/imagenes/linea-sol.png")} class="deco-linea deco-sol" ancho={58} alto={63} />
     <div class="contenedor">
       <h2>Lo que nos guía</h2>
       <div class="dos-col-igual" style="margin-top:1.4rem">
         <article class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/linea-capy.png" alt="" width="72" height="108" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/linea-capy.png")} alt="" width="72" height="108" aria-hidden="true" />
           <h3>Aprender jugando</h3>
           <p>Las actividades están pensadas para disfrutar, imaginar y conversar, sin prisa.</p>
         </article>
         <article class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/linea-tone.png" alt="" width="72" height="89" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/linea-tone.png")} alt="" width="72" height="89" aria-hidden="true" />
           <h3>Bilingüismo natural</h3>
           <p>
             En nuestro primer libro, el inglés y el español conviven en cada página, para leer y
@@ -62,12 +63,12 @@ import Decoracion from "../components/Decoracion.astro";
           </p>
         </article>
         <article class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/linea-mara.png" alt="" width="72" height="82" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/linea-mara.png")} alt="" width="72" height="82" aria-hidden="true" />
           <h3>Amistad y cooperación</h3>
           <p>Las historias celebran la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y el respeto.</p>
         </article>
         <article class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/lapiz-color.png" alt="" width="56" height="69" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/lapiz-color.png")} alt="" width="56" height="69" aria-hidden="true" />
           <h3>Materiales fáciles de usar</h3>
           <p>
             Buscamos instrucciones claras y materiales que se puedan usar en casa y en el aula.
@@ -78,7 +79,7 @@ import Decoracion from "../components/Decoracion.astro";
   </section>
 
   <section class="seccion fondo-suave">
-    <Decoracion src="/imagenes/mariposa-amarilla.png" class="deco-mariposa deco-mariposa-tres" ancho={50} alto={58} />
+    <Decoracion src={conBase("/imagenes/mariposa-amarilla.png")} class="deco-mariposa deco-mariposa-tres" ancho={50} alto={58} />
     <div class="contenedor">
       <div class="lectura">
         <h2>Quién está detrás</h2>
@@ -99,7 +100,7 @@ import Decoracion from "../components/Decoracion.astro";
       </div>
       <figure class="figura banner-ilustrado">
         <img
-          src="/imagenes/amigos-prado.jpg"
+          src={conBase("/imagenes/amigos-prado.jpg")}
           alt="Capy y sus amigos Tone, Dany y Mara en el prado del primer libro de la editorial"
           width="1280"
           height="759"
@@ -108,9 +109,9 @@ import Decoracion from "../components/Decoracion.astro";
         <figcaption>Capy, Tone, Dany y Mara, los amigos del primer título.</figcaption>
       </figure>
       <div class="botones">
-        <a class="boton boton-principal" href="/colorear">Colorea con Capy</a>
-        <a class="boton boton-secundario" href="/libros/capy">Conoce a Capy</a>
-        <a class="boton boton-secundario" href="/contacto">Contacto</a>
+        <a class="boton boton-principal" href={conBase("/colorear")}>Colorea con Capy</a>
+        <a class="boton boton-secundario" href={conBase("/libros/capy")}>Conoce a Capy</a>
+        <a class="boton boton-secundario" href={conBase("/contacto")}>Contacto</a>
       </div>
     </div>
   </section>

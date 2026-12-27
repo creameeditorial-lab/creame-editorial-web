@@ -16,7 +16,7 @@ Escribe aquí el texto de la entrada.
 
 ## Un subtítulo
 
-Puedes agregar subtítulos, listas y enlaces internos, por ejemplo a la [ficha de Capy](/libros/capy).
+Puedes agregar subtítulos, listas y enlaces internos, por ejemplo a la [ficha de Capy](/creame-editorial-web/libros/capy).
 
 Categorías posibles: Actividades para familias, Para docentes, Detrás de Capy.
 Si la entrada tiene video, pon en `video` la clave de configuracion.json, por ejemplo `vlog01`.

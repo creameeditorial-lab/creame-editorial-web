@@ -1,4 +1,6 @@
 ---
+import { conBase } from "../lib/sitio";
+
 const amigos = [
   {
     nombre: "Capy",
@@ -41,7 +43,7 @@ const amigos = [
       <article class="personaje-tarjeta">
         <img
           class="personaje-avatar"
-          src={amigo.src}
+          src={conBase(amigo.src)}
           alt={amigo.alt}
           width={amigo.ancho}
           height={amigo.alto}

@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Decoracion from "../../components/Decoracion.astro";
 import VideoYoutube from "../../components/VideoYoutube.astro";
-import { videoPublico } from "../../lib/sitio";
+import { conBase, videoPublico } from "../../lib/sitio";
 
 const entradas = (await getCollection("blog", ({ data }) => data.publicado)).sort(
   (a, b) => b.data.fecha.localeCompare(a.data.fecha),
@@ -37,8 +37,8 @@ const videos = entradas
   descripcion="Actividades, ideas para compartir y la historia detrás de Capy."
 >
   <section class="seccion">
-    <Decoracion src="/imagenes/mariposa-lila.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={49} />
-    <Decoracion src="/imagenes/flores-rosadas.png" class="deco-flor deco-flor-der" ancho={219} alto={150} />
+    <Decoracion src={conBase("/imagenes/mariposa-lila.png")} class="deco-mariposa deco-mariposa-hero" ancho={64} alto={49} />
+    <Decoracion src={conBase("/imagenes/flores-rosadas.png")} class="deco-flor deco-flor-der" ancho={219} alto={150} />
     <div class="contenedor">
       <div class="encabezado-ilustrado">
         <div>
@@ -50,7 +50,7 @@ const videos = entradas
         </div>
         <figure class="figura retrato-amigo">
           <img
-            src="/imagenes/capy-retrato.png"
+            src={conBase("/imagenes/capy-retrato.png")}
             alt="Capy, la capibara con mochila y una margarita"
             width="258"
             height="418"
@@ -58,11 +58,11 @@ const videos = entradas
         </figure>
       </div>
       <div class="fila-insignias" aria-hidden="true">
-        <img src="/imagenes/linea-capy.png" alt="" width="62" height="93" />
-        <img src="/imagenes/linea-tone.png" alt="" width="62" height="77" />
-        <img src="/imagenes/linea-dany.png" alt="" width="48" height="67" />
-        <img src="/imagenes/linea-mara.png" alt="" width="58" height="66" />
-        <img src="/imagenes/linea-sol.png" alt="" width="58" height="63" />
+        <img src={conBase("/imagenes/linea-capy.png")} alt="" width="62" height="93" />
+        <img src={conBase("/imagenes/linea-tone.png")} alt="" width="62" height="77" />
+        <img src={conBase("/imagenes/linea-dany.png")} alt="" width="48" height="67" />
+        <img src={conBase("/imagenes/linea-mara.png")} alt="" width="58" height="66" />
+        <img src={conBase("/imagenes/linea-sol.png")} alt="" width="58" height="63" />
       </div>
       <ul class="chips">
         {categorias.map((categoria) => (
@@ -99,15 +99,15 @@ const videos = entradas
                 <div class="dos-col-igual">
                   {deCategoria.map((entrada) => (
                     <article class="tarjeta">
-                      <a href={`/blog/${entrada.id}`}>
-                        <img src={entrada.data.imagen} alt={entrada.data.imagenAlt} />
+                      <a href={conBase(`/blog/${entrada.id}`)}>
+                        <img src={conBase(entrada.data.imagen)} alt={entrada.data.imagenAlt} />
                       </a>
                       <span class="categoria">{entrada.data.categoria}</span>
                       <h3>
-                        <a href={`/blog/${entrada.id}`}>{entrada.data.titulo}</a>
+                        <a href={conBase(`/blog/${entrada.id}`)}>{entrada.data.titulo}</a>
                       </h3>
                       <p>{entrada.data.extracto}</p>
-                      <a class="enlace-tarjeta" href={`/blog/${entrada.id}`}>Leer la entrada →</a>
+                      <a class="enlace-tarjeta" href={conBase(`/blog/${entrada.id}`)}>Leer la entrada →</a>
                     </article>
                   ))}
                 </div>

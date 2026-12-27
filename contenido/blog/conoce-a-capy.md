@@ -22,4 +22,4 @@ Capy es un solo tomo bilingüe (#1): cada página tiene el texto en inglés y en
 
 ## Te invitamos a conocer a Capy
 
-Si quieres ver cómo es el libro por dentro, mira la [muestra de Capy](/libros/capy#muestra). Y si quieres saber más, visita la [ficha de Capy](/libros/capy).
+Si quieres ver cómo es el libro por dentro, mira la [muestra de Capy](/creame-editorial-web/libros/capy#muestra). Y si quieres saber más, visita la [ficha de Capy](/creame-editorial-web/libros/capy).

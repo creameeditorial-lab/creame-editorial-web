@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Decoracion from "../components/Decoracion.astro";
-import { correoContacto } from "../lib/sitio";
+import { conBase, correoContacto } from "../lib/sitio";
 
 const libros = await getCollection("libros", ({ data }) => data.publicado);
 const preguntas = libros.flatMap((libro) =>
@@ -16,8 +16,8 @@ const correo = correoContacto();
   descripcion="Preguntas frecuentes sobre Capy, el tomo bilingüe #1 de CreaMe Editorial."
 >
   <section class="seccion">
-    <Decoracion src="/imagenes/mariposa-amarilla.png" class="deco-mariposa deco-mariposa-hero" ancho={52} alto={61} />
-    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <Decoracion src={conBase("/imagenes/mariposa-amarilla.png")} class="deco-mariposa deco-mariposa-hero" ancho={52} alto={61} />
+    <Decoracion src={conBase("/imagenes/flores-prado.png")} class="deco-flor deco-flor-izq" ancho={424} alto={334} />
     <div class="contenedor">
       <div class="encabezado-ilustrado">
         <div class="lectura">
@@ -36,7 +36,7 @@ const correo = correoContacto();
         </div>
         <figure class="figura retrato-amigo">
           <img
-            src="/imagenes/capy-retrato.png"
+            src={conBase("/imagenes/capy-retrato.png")}
             alt="Capy, la capibara con mochila y una margarita"
             width="258"
             height="418"
@@ -54,10 +54,10 @@ const correo = correoContacto();
         }
       </div>
       <p style="margin-top:1.6rem">
-        ¿Tienes otra pregunta? Visita la página de <a href="/contacto">contacto</a>.
+        ¿Tienes otra pregunta? Visita la página de <a href={conBase("/contacto")}>contacto</a>.
       </p>
       <div class="botones">
-        <a class="boton boton-principal" href="/libros/capy">Ver la ficha de Capy</a>
+        <a class="boton boton-principal" href={conBase("/libros/capy")}>Ver la ficha de Capy</a>
       </div>
     </div>
   </section>
