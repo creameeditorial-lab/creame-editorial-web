@@ -1,0 +1,66 @@
+---
+interface Props {
+  id?: string;
+}
+
+const { id = "taller-color" } = Astro.props;
+
+const colores = [
+  { valor: "#f35547", nombre: "Rojo" },
+  { valor: "#ff9638", nombre: "Naranja" },
+  { valor: "#ffce22", nombre: "Amarillo" },
+  { valor: "#5cbd6c", nombre: "Verde" },
+  { valor: "#75cdfb", nombre: "Celeste" },
+  { valor: "#5360ed", nombre: "Azul" },
+  { valor: "#bd82ea", nombre: "Lila" },
+  { valor: "#df9d60", nombre: "Marrón" },
+] as const;
+---
+
+<div class="taller-color" data-taller-color id={id}>
+  <div class="taller-papel">
+    <img
+      data-taller-imagen
+      src="/imagenes/taller-colorear-oh-no.jpg"
+      alt="Página para colorear: Capy y Tone frente a una cesta de zanahorias volcada, con el sol, nubes, un árbol y flores"
+      width="550"
+      height="644"
+    />
+    <canvas
+      data-taller-lienzo
+      width="550"
+      height="644"
+      aria-label="Página para colorear de Capy y Tone. Elige un color y toca una zona del dibujo."
+    ></canvas>
+  </div>
+  <div class="taller-paleta" data-taller-paleta role="group" aria-label="Paleta de colores">
+    {
+      colores.map((color) => (
+        <button
+          type="button"
+          data-color
+          style={`--c:${color.valor}`}
+          aria-label={color.nombre}
+          aria-pressed="false"
+        />
+      ))
+    }
+    <button type="button" data-taller-deshacer aria-label="Deshacer" disabled>
+      <svg class="taller-icono" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M4 10q3-6 10-5a8 8 0 1 1-8 13M4 4v6h6"></path>
+      </svg>
+    </button>
+    <button type="button" data-taller-reiniciar aria-label="Empezar de nuevo" disabled>
+      <svg class="taller-icono" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V5h6v2M8 7l1 13h6l1-13"></path>
+      </svg>
+    </button>
+  </div>
+  <p class="taller-pista">Toca cada color y mira cómo se pinta Capy</p>
+</div>
+
+<script>
+  import { iniciarTalleres } from "../scripts/taller-color";
+
+  iniciarTalleres();
+</script>

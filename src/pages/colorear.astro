@@ -1,0 +1,151 @@
+---
+import Base from "../layouts/Base.astro";
+import Decoracion from "../components/Decoracion.astro";
+import TallerColor from "../components/TallerColor.astro";
+import { enlaceProducto, tiendaOficial } from "../lib/sitio";
+
+const enlaceMini = enlaceProducto("capy-mini");
+const enlaceLibro = enlaceProducto("capy-pdf");
+const enlaceCuento = enlaceProducto("capy-ilustrado");
+const enlacePaquete = enlaceProducto("capy-paquete");
+const enlaceAula = enlaceProducto("capy-aula");
+const tienda = tiendaOficial();
+---
+
+<Base
+  titulo="Colorea con Capy | CreaMe Editorial"
+  descripcion="Taller de color en línea: colorea a Capy y Tone, y descubre los libros bilingües de CreaMe Editorial sobre amistad, ayuda mutua, cooperación, empatía, escucha y respeto."
+  imagen="/imagenes/taller-colorear-oh-no.jpg"
+  imagenAlt="Página para colorear de Capy y Tone"
+>
+  <section class="seccion seccion-hero taller-hero">
+    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src="/imagenes/lapiz-color.png" class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
+    <div class="contenedor taller-hero-grid">
+      <div class="taller-copy">
+        <span class="antetitulo">Taller de color</span>
+        <h1>Colorea con Capy</h1>
+        <div class="taller-copy-detalle">
+          <p>
+            Prueba en línea una página de Capy y Tone. Elige un color, toca el dibujo y mira cómo
+            se pinta. Es un primer paso para colorear, conversar y aprender valores en familia o
+            en el aula.
+          </p>
+          <p>
+            Capy es un tomo bilingüe, en español e inglés, pensado para niñas y niños desde 3 años.
+            La historia habla de amistad, ayuda mutua, cooperación, empatía, escucha y respeto.
+          </p>
+          <div class="botones">
+            {
+              enlaceMini && (
+                <a class="boton boton-principal" href={enlaceMini} rel="noopener noreferrer" target="_blank">
+                  Descargar el mini-cuaderno gratis
+                </a>
+              )
+            }
+            {
+              enlaceLibro && (
+                <a class="boton boton-secundario" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
+                  Comprar el libro · USD 6.99
+                </a>
+              )
+            }
+          </div>
+          <p class="meta">Mini-cuaderno: PDF de 7 páginas · 4 páginas para colorear</p>
+        </div>
+      </div>
+      <TallerColor />
+    </div>
+  </section>
+
+  <section class="seccion fondo-suave">
+    <div class="contenedor">
+      <h2 class="centrado">Libros y recursos de Capy</h2>
+      <p class="centrado lectura" style="margin-inline:auto">
+        Cuando quieras seguir en papel o en pantalla, estas son las versiones publicadas en Gumroad.
+      </p>
+      <div class="opciones">
+        <article class="opcion">
+          <h3>Mini-Cuaderno bilingüe gratis</h3>
+          <p>PDF de 7 páginas, con 4 páginas para colorear. Descarga gratuita.</p>
+          <p class="precio">Gratis (USD 0)</p>
+          {
+            enlaceMini && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlaceMini} rel="noopener noreferrer" target="_blank">
+                  Descargar gratis
+                </a>
+              </div>
+            )
+          }
+        </article>
+        <article class="opcion">
+          <h3>Libro para colorear bilingüe</h3>
+          <p>PDF imprimible de 38 páginas, con inglés y español en cada página.</p>
+          <p class="precio">USD 6.99</p>
+          {
+            enlaceLibro && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
+                  Comprar en Gumroad
+                </a>
+              </div>
+            )
+          }
+        </article>
+        <article class="opcion">
+          <h3>Cuento ilustrado a color</h3>
+          <p>Cuento bilingüe de 35 páginas, con Cuaderno de Actividades Extra.</p>
+          <p class="precio">USD 9.99</p>
+          {
+            enlaceCuento && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlaceCuento} rel="noopener noreferrer" target="_blank">
+                  Comprar en Gumroad
+                </a>
+              </div>
+            )
+          }
+        </article>
+        <article class="opcion">
+          <h3>Paquete Dúo</h3>
+          <p>El libro para colorear y el cuento ilustrado, juntos en un solo paquete.</p>
+          <p class="precio">USD 11.99</p>
+          {
+            enlacePaquete && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlacePaquete} rel="noopener noreferrer" target="_blank">
+                  Comprar en Gumroad
+                </a>
+              </div>
+            )
+          }
+        </article>
+        <article class="opcion">
+          <h3>Licencia de aula</h3>
+          <p>Pack de 3 PDF bilingües, con Guía Docente y Plan Lector.</p>
+          <p class="precio">USD 19.99</p>
+          {
+            enlaceAula && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlaceAula} rel="noopener noreferrer" target="_blank">
+                  Comprar en Gumroad
+                </a>
+              </div>
+            )
+          }
+        </article>
+      </div>
+      {
+        tienda && (
+          <p class="centrado" style="margin-top:1.4rem">
+            Tienda oficial:{" "}
+            <a href={tienda} rel="noopener noreferrer" target="_blank">
+              creameeditorial.gumroad.com
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>

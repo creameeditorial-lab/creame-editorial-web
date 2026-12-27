@@ -760,6 +760,202 @@ body:has(main > .fondo-espresso:last-child) .pie::before {
 
 html, body { overflow-x: clip; }
 
+.taller-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.4rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.taller-copy h1 { max-width: 12ch; }
+
+.taller-color {
+  position: relative;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding: 0.4rem 0 0.2rem;
+}
+
+.taller-papel {
+  position: relative;
+  width: min(78%, 420px);
+  margin: 0 auto 0.4rem;
+  background: var(--blanco);
+  border-radius: 28px;
+  padding: 4.6%;
+  box-shadow: var(--sombra);
+}
+
+.taller-papel::before,
+.taller-papel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  box-shadow: 0 8px 18px rgba(51, 36, 25, 0.08);
+}
+
+.taller-papel::before {
+  background: var(--champan);
+  transform: rotate(6deg);
+}
+
+.taller-papel::after {
+  background: var(--suave);
+  transform: rotate(-5deg);
+}
+
+.taller-papel img,
+.taller-papel canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.taller-papel canvas {
+  position: absolute;
+  left: 4.6%;
+  top: 4.6%;
+  width: 90.8%;
+  cursor: crosshair;
+  opacity: 0;
+  touch-action: manipulation;
+}
+
+.taller-papel canvas.listo { opacity: 1; }
+.taller-papel:has(canvas:not(.listo)) img { visibility: visible; }
+.taller-papel:has(canvas.listo) img { visibility: hidden; }
+
+.taller-paleta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  width: min(100%, 420px);
+  margin: 0.85rem auto 0;
+  padding: 0.55rem 0.7rem;
+  background: var(--blanco);
+  border: 1px solid rgba(196, 162, 101, 0.8);
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(51, 36, 25, 0.1);
+}
+
+.taller-paleta button {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+
+.taller-paleta [data-color]::before {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 -2px 3px rgba(51, 36, 25, 0.12);
+}
+
+.taller-paleta [aria-pressed="true"]::before {
+  outline: 2px solid var(--espresso);
+  outline-offset: 2px;
+}
+
+.taller-paleta [data-color]:hover::before { transform: scale(1.08); }
+
+.taller-paleta [data-hecho]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28%;
+  height: 14%;
+  border: solid #fff;
+  border-width: 0 0 2.5px 2.5px;
+  transform: translate(-50%, -70%) rotate(-45deg);
+}
+
+.taller-paleta button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.taller-icono {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--espresso);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.taller-pista {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-weight: 750;
+  color: var(--espresso);
+}
+
+.taller-inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  align-items: center;
+}
+
+@media (min-width: 941px) {
+  .taller-color {
+    width: min(100%, 620px);
+    padding-right: 4.4rem;
+  }
+  .taller-paleta {
+    position: absolute;
+    right: 0;
+    top: 46%;
+    transform: translateY(-50%);
+    flex-direction: column;
+    width: auto;
+    margin: 0;
+    padding: 0.7rem 0.55rem;
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 860px) {
+  .taller-hero-grid,
+  .taller-inicio { grid-template-columns: 1fr; }
+  .taller-hero-grid .taller-copy { display: contents; }
+  .taller-hero-grid .antetitulo,
+  .taller-hero-grid h1 { order: 1; text-align: center; }
+  .taller-hero-grid h1 { max-width: none; margin-inline: auto; }
+  .taller-hero-grid .taller-color { order: 2; }
+  .taller-hero-grid .taller-copy-detalle { order: 3; text-align: center; }
+  .taller-copy .botones,
+  .taller-copy-detalle .botones { justify-content: center; }
+  .taller-inicio .taller-copy,
+  .taller-inicio { text-align: center; }
+  .taller-papel { width: min(86%, 380px); }
+}
+
+@media (max-width: 420px) {
+  .taller-paleta { border-radius: 28px; }
+  .taller-paleta button {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+}
+
 @media (min-width: 1100px) {
   .opciones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
