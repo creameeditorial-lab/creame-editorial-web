@@ -5,6 +5,7 @@ import Adorno from "../components/Adorno.astro";
 import Amigos from "../components/Amigos.astro";
 import Decoracion from "../components/Decoracion.astro";
 import Galeria from "../components/Galeria.astro";
+import TallerColor from "../components/TallerColor.astro";
 import { enlaceProducto, enlaceSeguro, sitio, tiendaOficial } from "../lib/sitio";
 
 const libros = (await getCollection("libros", ({ data }) => data.publicado)).sort(
@@ -17,6 +18,9 @@ const entradas = (await getCollection("blog", ({ data }) => data.publicado)).sor
 const muestraDescarga = enlaceSeguro(sitio.muestraDescarga);
 const enlaceLibro = enlaceProducto("capy-pdf");
 const enlaceMini = enlaceProducto("capy-mini") || muestraDescarga;
+const enlaceCuento = enlaceProducto("capy-ilustrado");
+const enlacePaquete = enlaceProducto("capy-paquete");
+const enlaceAula = enlaceProducto("capy-aula");
 const tienda = tiendaOficial();
 const muestrasInicio = capy?.data.muestras.filter((muestra) =>
   muestra.src.includes("conoce-a-los-amigos") ||
@@ -42,11 +46,13 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
         <h1>Colorea con Capy, una pequeña capibara que descubre que juntos es mejor</h1>
         <p>
           Un libro bilingüe para colorear (inglés y español en cada página), en PDF imprimible,
-          pensado para niñas y niños desde 3 años, con historias sobre la amistad, la ayuda mutua
-          y la cooperación. Ideal para compartir en casa o en el aula.
+          pensado para niñas y niños desde 3 años. El enfoque es el aprendizaje en valores y el
+          bilingüismo: amistad, ayuda mutua, cooperación, empatía, escucha y respeto. Ideal para
+          compartir en casa o en el aula.
         </p>
         <div class="botones">
-          <a class="boton boton-principal" href="/libros/capy">Conoce a Capy</a>
+          <a class="boton boton-principal" href="/colorear">Colorea con Capy en línea</a>
+          <a class="boton boton-secundario" href="/libros/capy">Conoce a Capy</a>
           {
             enlaceLibro && (
               <a class="boton boton-principal" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
@@ -69,7 +75,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
         </p>
         <p class="meta">
           El libro para colorear en PDF cuesta USD 6.99. En el lanzamiento, el código CAPYGUMROAD da $2 de descuento (USD 4.99) para las primeras 20 personas.
-          También hay mini-cuaderno gratis, cuento ilustrado a color, paquete de los dos PDF, tapa blanda y licencia de aula.
+          También hay mini-cuaderno gratis, cuento ilustrado a color, paquete dúo y licencia de aula.
           <a href="/libros/capy#formatos">Ver formatos y versiones</a>
           {
             tienda && (
@@ -92,7 +98,25 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
     </div>
   </section>
 
-  <section class="seccion fondo-suave">
+  <section class="seccion fondo-suave" id="colorear">
+    <div class="contenedor taller-inicio">
+      <div>
+        <span class="antetitulo">Taller de color</span>
+        <h2>Prueba a colorear con Capy y Tone</h2>
+        <p>
+          Toca un color y mira cómo se pinta la escena. Es una actividad corta para manos
+          pequeñas, para conversar sobre la amistad y la ayuda mutua, y para acercarse al
+          inglés y al español con naturalidad.
+        </p>
+        <div class="botones">
+          <a class="boton boton-principal" href="/colorear">Abrir el taller de color</a>
+        </div>
+      </div>
+      <TallerColor id="taller-inicio" />
+    </div>
+  </section>
+
+  <section class="seccion">
     <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
     <Decoracion src="/imagenes/mariposa-lila.png" class="deco-mariposa deco-mariposa-tres" ancho={50} alto={38} />
     <div class="contenedor">
@@ -145,6 +169,87 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
     </div>
   </section>
 
+  <section class="seccion fondo-suave" id="formatos">
+    <div class="contenedor">
+      <h2 class="centrado">Formatos y versiones</h2>
+      <p class="centrado lectura" style="margin-inline:auto">
+        Cinco opciones publicadas en Gumroad, para familias, cuidadores y docentes.
+      </p>
+      <div class="opciones">
+        <article class="opcion">
+          <h3>Mini-Cuaderno bilingüe gratis</h3>
+          <p>PDF de 7 páginas, con 4 páginas para colorear.</p>
+          <p class="precio">Gratis (USD 0)</p>
+          {
+            enlaceMini && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlaceMini} rel="noopener noreferrer" target="_blank">
+                  Descargar gratis
+                </a>
+              </div>
+            )
+          }
+        </article>
+        <article class="opcion">
+          <h3>Libro para colorear bilingüe</h3>
+          <p>PDF imprimible de 38 páginas, con inglés y español en cada página.</p>
+          <p class="precio">USD 6.99</p>
+          {
+            enlaceLibro && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
+                  Comprar en Gumroad
+                </a>
+              </div>
+            )
+          }
+        </article>
+        <article class="opcion">
+          <h3>Cuento ilustrado a color</h3>
+          <p>Cuento bilingüe de 35 páginas, con Cuaderno de Actividades Extra.</p>
+          <p class="precio">USD 9.99</p>
+          {
+            enlaceCuento && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlaceCuento} rel="noopener noreferrer" target="_blank">
+                  Comprar en Gumroad
+                </a>
+              </div>
+            )
+          }
+        </article>
+        <article class="opcion">
+          <h3>Paquete Dúo</h3>
+          <p>El libro para colorear y el cuento ilustrado, juntos.</p>
+          <p class="precio">USD 11.99</p>
+          {
+            enlacePaquete && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlacePaquete} rel="noopener noreferrer" target="_blank">
+                  Comprar en Gumroad
+                </a>
+              </div>
+            )
+          }
+        </article>
+        <article class="opcion">
+          <h3>Licencia de aula</h3>
+          <p>Pack de 3 PDF bilingües, con Guía Docente y Plan Lector.</p>
+          <p class="precio">USD 19.99</p>
+          {
+            enlaceAula && (
+              <div class="botones">
+                <a class="boton boton-principal" href={enlaceAula} rel="noopener noreferrer" target="_blank">
+                  Comprar en Gumroad
+                </a>
+              </div>
+            )
+          }
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="seccion">
     <Decoracion src="/imagenes/flores-rosadas.png" class="deco-flor deco-flor-der" ancho={219} alto={150} />
     <div class="contenedor">
@@ -156,7 +261,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
           <ul class="lista-check">
             <li><strong>Momentos compartidos:</strong> colorear juntos y conversar sobre lo que pasa en cada escena.</li>
             <li><strong>Dibujos amables para manos pequeñas:</strong> trazos gruesos y áreas amplias, fáciles de seguir para niñas y niños desde 3 años.</li>
-            <li><strong>Valores para conversar:</strong> amistad, ayuda mutua y cooperación, a partir de las aventuras de Capy.</li>
+            <li><strong>Valores para conversar:</strong> amistad, ayuda mutua, cooperación, empatía, escucha y respeto, a partir de las aventuras de Capy.</li>
             <li><strong>A tu ritmo:</strong> elige una escena, coloréala y vuelve a ella cuando quieras conversar otra vez.</li>
           </ul>
         </div>
@@ -275,7 +380,8 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
         <p>
           CreaMe Editorial crea materiales creativos para familias, cuidadores y docentes que
           buscan actividades para niñas y niños de 3 a 7 años. Capy es nuestra primera propuesta:
-          un libro bilingüe para colorear que celebra la amistad y la cooperación.
+          un libro bilingüe para colorear que celebra la amistad, la ayuda mutua, la cooperación,
+          la empatía, la escucha y el respeto.
         </p>
         <div class="botones">
           <a class="boton boton-secundario" href="/sobre">Conocer la editorial</a>

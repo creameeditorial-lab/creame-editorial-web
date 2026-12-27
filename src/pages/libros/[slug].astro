@@ -70,7 +70,8 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
         {libro.data.subtitulo && <p class="meta">{libro.data.subtitulo}</p>}
         <p>{libro.data.descripcionCorta}</p>
         <div class="botones">
-          <a class="boton boton-principal" href="#formatos">Ver formatos y versiones</a>
+          <a class="boton boton-principal" href="/colorear">Colorea con Capy en línea</a>
+          <a class="boton boton-secundario" href="#formatos">Ver formatos y versiones</a>
           <a class="boton boton-secundario" href="#muestra">Ver la muestra</a>
           {
             muestraDescarga && (
@@ -89,8 +90,8 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
     <div class="contenedor">
       <h2 class="centrado">Formatos y versiones</h2>
       <p class="centrado lectura" style="margin-inline:auto">
-        Elige la versión de este libro. Si una versión todavía no tiene enlace de compra,
-        verás la insignia Próximamente.
+        Elige la versión de este libro. Las versiones publicadas se compran o se descargan en Gumroad.
+        Si una versión todavía no tiene enlace de compra, verás la insignia Próximamente.
       </p>
       <div class="opciones">
         {

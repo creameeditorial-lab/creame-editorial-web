@@ -119,6 +119,7 @@ export function videoPublico(clave: string | undefined | null): {
 
 export const navegacion = [
   { href: "/", etiqueta: "Inicio" },
+  { href: "/colorear", etiqueta: "Colorear" },
   { href: "/libros", etiqueta: "Libros y recursos" },
   { href: "/blog", etiqueta: "Blog y vlog" },
   { href: "/sobre", etiqueta: "Sobre la editorial" },

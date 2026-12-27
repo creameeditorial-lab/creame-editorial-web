@@ -7,6 +7,9 @@ Sitio web de CreaMe Editorial, el sello editorial de Mycaela Cabrera en Quito, E
 - Tienda general: [https://creameeditorial.gumroad.com](https://creameeditorial.gumroad.com)
 - Libro para colorear bilingüe (PDF, 38 pp., USD 6.99 · cupón `CAPYGUMROAD` a USD 4.99 para las primeras 20 personas): [https://creameeditorial.gumroad.com/l/capy-libro-para-colorear-coloring-printable-book](https://creameeditorial.gumroad.com/l/capy-libro-para-colorear-coloring-printable-book)
 - Mini-Cuaderno bilingüe Gratis (PDF, 7 pp., USD 0): [https://creameeditorial.gumroad.com/l/capy-mini-cuaderno-gratis-mini-free-pack](https://creameeditorial.gumroad.com/l/capy-mini-cuaderno-gratis-mini-free-pack)
+- Cuento ilustrado a color (USD 9.99, incluye Cuaderno de Actividades Extra): [https://creameeditorial.gumroad.com/l/capy-cuento-ilustrado](https://creameeditorial.gumroad.com/l/capy-cuento-ilustrado)
+- Paquete Dúo (USD 11.99): [https://creameeditorial.gumroad.com/l/capy-paquete](https://creameeditorial.gumroad.com/l/capy-paquete)
+- Licencia de aula (USD 19.99, pack de 3 PDF con Guía Docente): [https://creameeditorial.gumroad.com/l/capy-licencia-de-aula](https://creameeditorial.gumroad.com/l/capy-licencia-de-aula)
 
 Los PDFs completos se venden y entregan únicamente desde Gumroad (nunca se suben a este repositorio).
 
@@ -15,6 +18,7 @@ El PDF completo de los libros **no** forma parte de este repositorio ni de la we
 ## Qué hay en el sitio
 
 - Inicio
+- Colorear (taller de color en línea)
 - Libros y recursos
 - Ficha de cada libro, con muestra ampliable
 - Blog y vlog
@@ -45,10 +49,10 @@ Abre `configuracion.json`. Deja un valor entre comillas vacías `""` si todavía
 "enlacesCompra": {
   "capy-mini": "https://creameeditorial.gumroad.com/l/capy-mini-cuaderno-gratis-mini-free-pack",
   "capy-pdf": "https://creameeditorial.gumroad.com/l/capy-libro-para-colorear-coloring-printable-book",
-  "capy-ilustrado": "",
-  "capy-paquete": "",
+  "capy-ilustrado": "https://creameeditorial.gumroad.com/l/capy-cuento-ilustrado",
+  "capy-paquete": "https://creameeditorial.gumroad.com/l/capy-paquete",
   "capy-amazon": "",
-  "capy-aula": ""
+  "capy-aula": "https://creameeditorial.gumroad.com/l/capy-licencia-de-aula"
 },
 "videos": {
   "vlog01": ""
@@ -70,11 +74,13 @@ Abre `contenido/libros/capy.md`. Cada versión está en la lista `productos`.
 | Mini-Cuaderno bilingüe gratis | `capy-mini` | `configuracion.json` → `enlacesCompra.capy-mini` |
 | Libro para colorear bilingüe (PDF) | `capy-pdf` | `enlacesCompra.capy-pdf` |
 | Cuento ilustrado a color en PDF | `capy-ilustrado` | `enlacesCompra.capy-ilustrado` |
-| Paquete de los dos PDF | `capy-paquete` | `enlacesCompra.capy-paquete` |
+| Paquete Dúo | `capy-paquete` | `enlacesCompra.capy-paquete` |
 | Libro para colorear en tapa blanda | `capy-amazon` | `enlacesCompra.capy-amazon` |
 | Licencia de aula | `capy-aula` | `enlacesCompra.capy-aula` |
 
-El Mini-Cuaderno es gratis (USD 0). El libro para colorear cuesta USD 6.99. En el lanzamiento, el código `CAPYGUMROAD` da $2 de descuento (USD 4.99) y está limitado a las primeras 20 personas.
+El Mini-Cuaderno es gratis (USD 0). El libro para colorear cuesta USD 6.99. El cuento ilustrado a color cuesta USD 9.99. El Paquete Dúo cuesta USD 11.99. La licencia de aula cuesta USD 19.99. En el lanzamiento, el código `CAPYGUMROAD` da $2 de descuento y está limitado a las primeras 20 personas.
+
+La página `/colorear` ofrece un taller de color en línea para probar una escena de Capy y Tone. No publica ningún PDF.
 
 Para publicar una versión:
 
