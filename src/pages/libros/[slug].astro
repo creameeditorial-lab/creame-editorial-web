@@ -6,7 +6,7 @@ import Amigos from "../../components/Amigos.astro";
 import Decoracion from "../../components/Decoracion.astro";
 import Galeria from "../../components/Galeria.astro";
 import BotonCompra from "../../components/BotonCompra.astro";
-import { enlaceCompra, enlaceSeguro, sitio, tieneTexto, texto, tiendaOficial } from "../../lib/sitio";
+import { conBase, enlaceCompra, enlaceSeguro, sitio, tieneTexto, texto, tiendaOficial } from "../../lib/sitio";
 
 export async function getStaticPaths() {
   const libros = await getCollection("libros", ({ data }) => data.publicado);
@@ -44,8 +44,8 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
   <nav class="migas" aria-label="Ruta de navegación">
     <div class="contenedor">
       <ol>
-        <li><a href="/">Inicio</a></li>
-        <li><a href="/libros">Libros y recursos</a></li>
+        <li><a href={conBase("/")}>Inicio</a></li>
+        <li><a href={conBase("/libros")}>Libros y recursos</a></li>
         <li aria-current="page">{libro.data.serie ?? libro.data.titulo}</li>
       </ol>
     </div>
@@ -54,12 +54,12 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
   <section class="seccion seccion-hero" style="padding-top:1.4rem">
     <Adorno tipo="margarita" class="adorno-hero" />
     <Adorno tipo="hoja" class="adorno-hoja" />
-    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
-    <Decoracion src="/imagenes/mariposa-amarilla.png" class="deco-mariposa deco-mariposa-dos" ancho={46} alto={54} />
-    <Decoracion src="/imagenes/lapiz-color.png" class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
+    <Decoracion src={conBase("/imagenes/mariposa-rosa.png")} class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src={conBase("/imagenes/mariposa-amarilla.png")} class="deco-mariposa deco-mariposa-dos" ancho={46} alto={54} />
+    <Decoracion src={conBase("/imagenes/lapiz-color.png")} class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
     <div class="contenedor dos-col invertida">
       <figure class="figura portada">
-        <img src={libro.data.portada} alt={libro.data.portadaAlt} />
+        <img src={conBase(libro.data.portada)} alt={libro.data.portadaAlt} />
       </figure>
       <div>
         <span class="antetitulo">
@@ -70,7 +70,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
         {libro.data.subtitulo && <p class="meta">{libro.data.subtitulo}</p>}
         <p>{libro.data.descripcionCorta}</p>
         <div class="botones">
-          <a class="boton boton-principal" href="/colorear">Colorea con Capy en línea</a>
+          <a class="boton boton-principal" href={conBase("/colorear")}>Colorea con Capy en línea</a>
           <a class="boton boton-secundario" href="#formatos">Ver formatos y versiones</a>
           <a class="boton boton-secundario" href="#muestra">Ver la muestra</a>
           {
@@ -86,7 +86,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
   </section>
 
   <section class="seccion fondo-suave" id="formatos">
-    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <Decoracion src={conBase("/imagenes/flores-prado.png")} class="deco-flor deco-flor-izq" ancho={424} alto={334} />
     <div class="contenedor">
       <h2 class="centrado">Formatos y versiones</h2>
       <p class="centrado lectura" style="margin-inline:auto">
@@ -98,7 +98,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
           productos.map((producto) => (
             <article class="opcion">
               {producto.imagen && (
-                <img src={producto.imagen.src} alt={producto.imagen.alt} />
+                <img src={conBase(producto.imagen.src)} alt={producto.imagen.alt} />
               )}
               <h3>{producto.nombre}</h3>
               {producto.detalle && <p>{producto.detalle}</p>}
@@ -134,7 +134,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
   </section>
 
   <section class="seccion" id="muestra">
-    <Decoracion src="/imagenes/flores-rosadas.png" class="deco-flor deco-flor-der" ancho={219} alto={150} />
+    <Decoracion src={conBase("/imagenes/flores-rosadas.png")} class="deco-flor deco-flor-der" ancho={219} alto={150} />
     <div class="contenedor">
       <h2>Muestra</h2>
       <p class="lectura">
@@ -146,7 +146,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
   </section>
 
   <section class="seccion fondo-suave">
-    <Decoracion src="/imagenes/mariposa-lila.png" class="deco-mariposa deco-mariposa-tres" ancho={50} alto={38} />
+    <Decoracion src={conBase("/imagenes/mariposa-lila.png")} class="deco-mariposa deco-mariposa-tres" ancho={50} alto={38} />
     <div class="contenedor">
       <div class="lectura prosa">
         <h2>Una historia para colorear sobre la amistad</h2>
@@ -157,7 +157,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
       <div class="escena-doble">
         <figure class="figura">
           <img
-            src="/imagenes/escena-ayuda.png"
+            src={conBase("/imagenes/escena-ayuda.png")}
             alt="Capy y Tone recogen zanahorias en una cesta en el prado, con el sol y una mariposa"
             width="808"
             height="667"
@@ -167,7 +167,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
         </figure>
         <figure class="figura">
           <img
-            src="/imagenes/escena-ohno.png"
+            src={conBase("/imagenes/escena-ohno.png")}
             alt="Página para colorear de Capy y Tone junto a una cesta de zanahorias volcada"
             width="808"
             height="667"
@@ -200,12 +200,12 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
         {libro.data.valores && <div><dt>Valores</dt><dd>{libro.data.valores}</dd></div>}
       </dl>
       <div class="fila-insignias" aria-hidden="true">
-        <img src="/imagenes/linea-capy.png" alt="" width="62" height="93" />
-        <img src="/imagenes/linea-tone.png" alt="" width="62" height="77" />
-        <img src="/imagenes/linea-dany.png" alt="" width="48" height="67" />
-        <img src="/imagenes/linea-mara.png" alt="" width="58" height="66" />
-        <img src="/imagenes/lapiz-color.png" alt="" width="42" height="52" />
-        <img src="/imagenes/linea-sol.png" alt="" width="58" height="63" />
+        <img src={conBase("/imagenes/linea-capy.png")} alt="" width="62" height="93" />
+        <img src={conBase("/imagenes/linea-tone.png")} alt="" width="62" height="77" />
+        <img src={conBase("/imagenes/linea-dany.png")} alt="" width="48" height="67" />
+        <img src={conBase("/imagenes/linea-mara.png")} alt="" width="58" height="66" />
+        <img src={conBase("/imagenes/lapiz-color.png")} alt="" width="42" height="52" />
+        <img src={conBase("/imagenes/linea-sol.png")} alt="" width="58" height="63" />
       </div>
     </div>
   </section>
@@ -237,7 +237,7 @@ function textoCompra(plataforma: string, textoBoton?: string): string {
         <li>Si usas marcadores, imprime en papel un poco más grueso o coloca una hoja detrás.</li>
       </ul>
       <p>
-        ¿Tienes dudas? Consulta las <a href="/preguntas"><strong>preguntas frecuentes</strong></a>.
+        ¿Tienes dudas? Consulta las <a href={conBase("/preguntas")}><strong>preguntas frecuentes</strong></a>.
       </p>
     </div>
   </section>

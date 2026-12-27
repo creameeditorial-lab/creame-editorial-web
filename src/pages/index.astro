@@ -6,7 +6,7 @@ import Amigos from "../components/Amigos.astro";
 import Decoracion from "../components/Decoracion.astro";
 import Galeria from "../components/Galeria.astro";
 import TallerColor from "../components/TallerColor.astro";
-import { enlaceProducto, enlaceSeguro, sitio, tiendaOficial } from "../lib/sitio";
+import { conBase, enlaceProducto, enlaceSeguro, sitio, tiendaOficial } from "../lib/sitio";
 
 const libros = (await getCollection("libros", ({ data }) => data.publicado)).sort(
   (a, b) => a.data.orden - b.data.orden,
@@ -31,15 +31,15 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
 <Base
   titulo="CreaMe Editorial — Libros para colorear con Capy"
   descripcion="Capy: Better Together! / Capy: ¡Juntos es Mejor!, tomo bilingüe #1 para colorear, para niñas y niños desde 3 años."
-  imagen="/imagenes/portada-capy.jpg"
+  imagen={conBase("/imagenes/portada-capy.jpg")}
   imagenAlt="Portada de «Capy: Better Together! / Capy: ¡Juntos es Mejor!»"
 >
   <section class="seccion seccion-hero">
     <Adorno tipo="margarita" class="adorno-hero" />
     <Adorno tipo="hoja" class="adorno-hoja" />
-    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
-    <Decoracion src="/imagenes/mariposa-amarilla.png" class="deco-mariposa deco-mariposa-dos" ancho={46} alto={54} />
-    <Decoracion src="/imagenes/lapiz-color.png" class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
+    <Decoracion src={conBase("/imagenes/mariposa-rosa.png")} class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src={conBase("/imagenes/mariposa-amarilla.png")} class="deco-mariposa deco-mariposa-dos" ancho={46} alto={54} />
+    <Decoracion src={conBase("/imagenes/lapiz-color.png")} class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
     <div class="contenedor dos-col">
       <div>
         <span class="antetitulo">CreaMe Editorial</span>
@@ -51,8 +51,8 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
           compartir en casa o en el aula.
         </p>
         <div class="botones">
-          <a class="boton boton-principal" href="/colorear">Colorea con Capy en línea</a>
-          <a class="boton boton-secundario" href="/libros/capy">Conoce a Capy</a>
+          <a class="boton boton-principal" href={conBase("/colorear")}>Colorea con Capy en línea</a>
+          <a class="boton boton-secundario" href={conBase("/libros/capy")}>Conoce a Capy</a>
           {
             enlaceLibro && (
               <a class="boton boton-principal" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
@@ -67,8 +67,8 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
               </a>
             )
           }
-          <a class="boton boton-secundario" href="/libros/capy#formatos">Ver formatos y versiones</a>
-          <a class="boton boton-secundario" href="/libros/capy#muestra">Ver la muestra</a>
+          <a class="boton boton-secundario" href={conBase("/libros/capy#formatos")}>Ver formatos y versiones</a>
+          <a class="boton boton-secundario" href={conBase("/libros/capy#muestra")}>Ver la muestra</a>
         </div>
         <p class="meta" style="margin-top:1rem">
           Tomo bilingüe #1 · Libro para colorear en PDF · 38 páginas · Ages / Edad +3
@@ -76,7 +76,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
         <p class="meta">
           El libro para colorear en PDF cuesta USD 6.99. En el lanzamiento, el código CAPYGUMROAD da $2 de descuento (USD 4.99) para las primeras 20 personas.
           También hay mini-cuaderno gratis, cuento ilustrado a color, paquete dúo y licencia de aula.
-          <a href="/libros/capy#formatos">Ver formatos y versiones</a>
+          <a href={conBase("/libros/capy#formatos")}>Ver formatos y versiones</a>
           {
             tienda && (
               <>
@@ -89,7 +89,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
       </div>
       <figure class="figura portada">
         <img
-          src="/imagenes/portada-capy.jpg"
+          src={conBase("/imagenes/portada-capy.jpg")}
           alt="Portada de «Capy: Better Together! / Capy: ¡Juntos es Mejor!», tomo bilingüe #1: Capy, la capibara con mochila y una margarita, junto a un conejo, un patito y una ardilla en un prado con flores; Ages / Edad +3"
           width="800"
           height="1280"
@@ -109,7 +109,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
           inglés y al español con naturalidad.
         </p>
         <div class="botones">
-          <a class="boton boton-principal" href="/colorear">Abrir el taller de color</a>
+          <a class="boton boton-principal" href={conBase("/colorear")}>Abrir el taller de color</a>
         </div>
       </div>
       <TallerColor id="taller-inicio" />
@@ -117,13 +117,13 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
   </section>
 
   <section class="seccion">
-    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
-    <Decoracion src="/imagenes/mariposa-lila.png" class="deco-mariposa deco-mariposa-tres" ancho={50} alto={38} />
+    <Decoracion src={conBase("/imagenes/flores-prado.png")} class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <Decoracion src={conBase("/imagenes/mariposa-lila.png")} class="deco-mariposa deco-mariposa-tres" ancho={50} alto={38} />
     <div class="contenedor">
       <div class="dos-col invertida">
         <figure class="figura portada">
           <img
-            src="/imagenes/conoce-a-los-amigos.png"
+            src={conBase("/imagenes/conoce-a-los-amigos.png")}
             alt="Página para colorear «Meet your new friends: / Conoce a tus nuevos amigos:» con Capy, Tone, Dany y Mara, cada uno en un recuadro junto a su nombre"
             width="587"
             height="917"
@@ -150,7 +150,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
             <strong>inglés y español</strong>.
           </p>
           <div class="botones">
-            <a class="boton boton-secundario" href="/libros/capy">Ver la ficha de Capy</a>
+            <a class="boton boton-secundario" href={conBase("/libros/capy")}>Ver la ficha de Capy</a>
           </div>
         </div>
       </div>
@@ -158,7 +158,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
       <Amigos />
       <figure class="figura banner-ilustrado">
         <img
-          src="/imagenes/amigos-prado.jpg"
+          src={conBase("/imagenes/amigos-prado.jpg")}
           alt="Capy, con mochila y una margarita, junto a Tone, Dany y Mara en un prado con flores, mariposas y un árbol sonriente"
           width="1280"
           height="759"
@@ -251,12 +251,12 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
   </section>
 
   <section class="seccion">
-    <Decoracion src="/imagenes/flores-rosadas.png" class="deco-flor deco-flor-der" ancho={219} alto={150} />
+    <Decoracion src={conBase("/imagenes/flores-rosadas.png")} class="deco-flor deco-flor-der" ancho={219} alto={150} />
     <div class="contenedor">
       <h2 class="centrado">Una actividad creativa para compartir</h2>
       <div class="dos-col-igual" style="margin-top:1.6rem">
         <div class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/linea-capy.png" alt="" width="72" height="108" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/linea-capy.png")} alt="" width="72" height="108" aria-hidden="true" />
           <h3>Para familias y cuidadores</h3>
           <ul class="lista-check">
             <li><strong>Momentos compartidos:</strong> colorear juntos y conversar sobre lo que pasa en cada escena.</li>
@@ -266,7 +266,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
           </ul>
         </div>
         <div class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/linea-tone.png" alt="" width="72" height="89" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/linea-tone.png")} alt="" width="72" height="89" aria-hidden="true" />
           <h3>Para docentes</h3>
           <ul class="lista-check">
             <li><strong>Actividades creativas:</strong> pensadas para acompañar conversaciones sobre la amistad y la cooperación con niñas y niños desde 3 años.</li>
@@ -288,7 +288,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
           conoce el estilo de Capy antes de decidir.
         </p>
         <div class="botones" style="justify-content:center">
-          <a class="boton boton-principal" href="/libros/capy#muestra">Ver la muestra completa</a>
+          <a class="boton boton-principal" href={conBase("/libros/capy#muestra")}>Ver la muestra completa</a>
           {
             enlaceMini && (
               <a class="boton boton-secundario" href={enlaceMini} rel="noopener noreferrer" target="_blank">
@@ -316,30 +316,30 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
       <h2>Ideas y actividades con Capy</h2>
       <p>En nuestro blog compartimos actividades, ideas para el aula y la historia detrás de Capy.</p>
       <div class="fila-insignias" aria-hidden="true">
-        <img src="/imagenes/linea-capy.png" alt="" width="62" height="93" />
-        <img src="/imagenes/linea-tone.png" alt="" width="62" height="77" />
-        <img src="/imagenes/linea-dany.png" alt="" width="48" height="67" />
-        <img src="/imagenes/lapiz-color.png" alt="" width="42" height="52" />
-        <img src="/imagenes/linea-sol.png" alt="" width="58" height="63" />
+        <img src={conBase("/imagenes/linea-capy.png")} alt="" width="62" height="93" />
+        <img src={conBase("/imagenes/linea-tone.png")} alt="" width="62" height="77" />
+        <img src={conBase("/imagenes/linea-dany.png")} alt="" width="48" height="67" />
+        <img src={conBase("/imagenes/lapiz-color.png")} alt="" width="42" height="52" />
+        <img src={conBase("/imagenes/linea-sol.png")} alt="" width="58" height="63" />
       </div>
       <div class="tres-col">
         <div class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/linea-dany.png" alt="" width="56" height="79" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/linea-dany.png")} alt="" width="56" height="79" aria-hidden="true" />
           <h3>Actividades para familias</h3>
           <p>Ideas sencillas para colorear, conversar y crear en casa.</p>
-          <a class="enlace-tarjeta" href="/blog#actividades-para-familias">Ver entradas →</a>
+          <a class="enlace-tarjeta" href={conBase("/blog#actividades-para-familias")}>Ver entradas →</a>
         </div>
         <div class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/linea-mara.png" alt="" width="64" height="73" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/linea-mara.png")} alt="" width="64" height="73" aria-hidden="true" />
           <h3>Para docentes</h3>
           <p>Ideas y orientaciones para usar Capy en actividades creativas.</p>
-          <a class="enlace-tarjeta" href="/blog#para-docentes">Ver entradas →</a>
+          <a class="enlace-tarjeta" href={conBase("/blog#para-docentes")}>Ver entradas →</a>
         </div>
         <div class="tarjeta">
-          <img class="tarjeta-icono" src="/imagenes/linea-sol.png" alt="" width="64" height="70" aria-hidden="true" />
+          <img class="tarjeta-icono" src={conBase("/imagenes/linea-sol.png")} alt="" width="64" height="70" aria-hidden="true" />
           <h3>Detrás de Capy</h3>
           <p>Cómo es Capy y cómo se prepara cada página.</p>
-          <a class="enlace-tarjeta" href="/blog#detras-de-capy">Ver entradas →</a>
+          <a class="enlace-tarjeta" href={conBase("/blog#detras-de-capy")}>Ver entradas →</a>
         </div>
       </div>
       {
@@ -347,15 +347,15 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
           <div class="tres-col" style="margin-top:1.4rem">
             {entradas.map((entrada) => (
               <article class="tarjeta">
-                <a href={`/blog/${entrada.id}`}>
-                  <img src={entrada.data.imagen} alt={entrada.data.imagenAlt} />
+                <a href={conBase(`/blog/${entrada.id}`)}>
+                  <img src={conBase(entrada.data.imagen)} alt={entrada.data.imagenAlt} />
                 </a>
                 <span class="categoria">{entrada.data.categoria}</span>
                 <h3>
-                  <a href={`/blog/${entrada.id}`}>{entrada.data.titulo}</a>
+                  <a href={conBase(`/blog/${entrada.id}`)}>{entrada.data.titulo}</a>
                 </h3>
                 <p>{entrada.data.extracto}</p>
-                <a class="enlace-tarjeta" href={`/blog/${entrada.id}`}>Leer la entrada →</a>
+                <a class="enlace-tarjeta" href={conBase(`/blog/${entrada.id}`)}>Leer la entrada →</a>
               </article>
             ))}
           </div>
@@ -365,11 +365,11 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
   </section>
 
   <section class="seccion fondo-suave">
-    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-tres" ancho={50} alto={44} />
+    <Decoracion src={conBase("/imagenes/mariposa-rosa.png")} class="deco-mariposa deco-mariposa-tres" ancho={50} alto={44} />
     <div class="contenedor dos-col invertida">
       <div class="logo-marco">
         <img
-          src="/imagenes/logo-creame-editorial.png"
+          src={conBase("/imagenes/logo-creame-editorial.png")}
           alt="Logo de CreaMe Editorial"
           width="220"
           height="220"
@@ -384,7 +384,7 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
           la empatía, la escucha y el respeto.
         </p>
         <div class="botones">
-          <a class="boton boton-secundario" href="/sobre">Conocer la editorial</a>
+          <a class="boton boton-secundario" href={conBase("/sobre")}>Conocer la editorial</a>
         </div>
       </div>
     </div>

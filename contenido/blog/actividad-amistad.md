@@ -15,7 +15,7 @@ Esta actividad está pensada para niñas y niños desde 3 años y para las perso
 
 ## Materiales
 
-- Una página de Capy impresa. Puedes empezar con una página de la [muestra](/libros/capy#muestra).
+- Una página de Capy impresa. Puedes empezar con una página de la [muestra](/creame-editorial-web/libros/capy#muestra).
 - Lápices de colores, crayones o marcadores.
 - Un lugar cómodo para sentarse juntos.
 
@@ -40,4 +40,4 @@ Esta actividad está pensada para niñas y niños desde 3 años y para las perso
 
 Guarden la página coloreada en un lugar visible. Será un bonito recuerdo de un momento compartido y una forma de volver a hablar de la amistad cuando quieran.
 
-¿Quieres más páginas para colorear? Conoce el [libro de Capy](/libros/capy).
+¿Quieres más páginas para colorear? Conoce el [libro de Capy](/creame-editorial-web/libros/capy).

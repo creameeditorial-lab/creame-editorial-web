@@ -1,4 +1,6 @@
 ---
+import { conBase } from "../lib/sitio";
+
 interface Muestra {
   src: string;
   alt: string;
@@ -11,13 +13,17 @@ interface Props {
 }
 
 const { muestras, id = "galeria-muestra" } = Astro.props;
+const muestrasConBase = muestras.map((muestra) => ({
+  ...muestra,
+  src: conBase(muestra.src),
+}));
 ---
 
 {
   muestras.length > 0 && (
     <div class="galeria" id={id}>
-      {muestras.map((muestra, indice) => (
-        <figure class:list={["figura", indice === 0 && muestras.length !== 2 && "principal"]}>
+      {muestrasConBase.map((muestra, indice) => (
+        <figure class:list={["figura", indice === 0 && muestrasConBase.length !== 2 && "principal"]}>
           <button
             type="button"
             data-ampliar

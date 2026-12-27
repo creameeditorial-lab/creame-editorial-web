@@ -1,4 +1,6 @@
 ---
+import { conBase } from "../lib/sitio";
+
 interface Props {
   id?: string;
 }
@@ -21,7 +23,7 @@ const colores = [
   <div class="taller-papel">
     <img
       data-taller-imagen
-      src="/imagenes/taller-colorear-oh-no.jpg"
+      src={conBase("/imagenes/taller-colorear-oh-no.jpg")}
       alt="Página para colorear: Capy y Tone frente a una cesta de zanahorias volcada, con el sol, nubes, un árbol y flores"
       width="550"
       height="644"

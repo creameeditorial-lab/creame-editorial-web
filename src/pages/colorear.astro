@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Decoracion from "../components/Decoracion.astro";
 import TallerColor from "../components/TallerColor.astro";
-import { enlaceProducto, tiendaOficial } from "../lib/sitio";
+import { conBase, enlaceProducto, tiendaOficial } from "../lib/sitio";
 
 const enlaceMini = enlaceProducto("capy-mini");
 const enlaceLibro = enlaceProducto("capy-pdf");
@@ -15,12 +15,12 @@ const tienda = tiendaOficial();
 <Base
   titulo="Colorea con Capy | CreaMe Editorial"
   descripcion="Taller de color en línea: colorea a Capy y Tone, y descubre los libros bilingües de CreaMe Editorial sobre amistad, ayuda mutua, cooperación, empatía, escucha y respeto."
-  imagen="/imagenes/taller-colorear-oh-no.jpg"
+  imagen={conBase("/imagenes/taller-colorear-oh-no.jpg")}
   imagenAlt="Página para colorear de Capy y Tone"
 >
   <section class="seccion seccion-hero taller-hero">
-    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
-    <Decoracion src="/imagenes/lapiz-color.png" class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
+    <Decoracion src={conBase("/imagenes/mariposa-rosa.png")} class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src={conBase("/imagenes/lapiz-color.png")} class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
     <div class="contenedor taller-hero-grid">
       <div class="taller-copy">
         <span class="antetitulo">Taller de color</span>

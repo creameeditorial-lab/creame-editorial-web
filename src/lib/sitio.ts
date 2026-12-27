@@ -16,6 +16,27 @@ export type Configuracion = {
 
 export const sitio = configuracion as Configuracion;
 
+export function conBase(ruta: string): string {
+  if (!ruta) return ruta;
+  if (/^(https?:|mailto:|tel:|#)/i.test(ruta)) return ruta;
+  const base = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL.slice(0, -1)
+    : import.meta.env.BASE_URL;
+  if (!ruta.startsWith("/")) return ruta;
+  if (!base) return ruta;
+  if (ruta === base || ruta.startsWith(`${base}/`)) return ruta;
+  return `${base}${ruta}`;
+}
+
+export function rutaSinBase(pathname: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  if (base && (pathname === base || pathname.startsWith(`${base}/`))) {
+    const resto = pathname.slice(base.length);
+    return resto ? (resto.startsWith("/") ? resto : `/${resto}`) : "/";
+  }
+  return pathname || "/";
+}
+
 export function texto(valor: string | undefined | null): string {
   return (valor ?? "").trim();
 }
@@ -127,12 +148,15 @@ export const navegacion = [
 ] as const;
 
 export function rutaActual(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/" || pathname === "";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const ruta = rutaSinBase(pathname).replace(/\/$/, "") || "/";
+  const destino = rutaSinBase(href).replace(/\/$/, "") || "/";
+  if (destino === "/") return ruta === "/";
+  return ruta === destino || ruta.startsWith(`${destino}/`);
 }
 
 export function urlAbsoluta(ruta: string): string {
-  const base = enlaceSeguro(sitio.urlSitio);
-  if (!base) return ruta;
-  return new URL(ruta, base.endsWith("/") ? base : `${base}/`).toString();
+  const relativa = conBase(rutaSinBase(ruta));
+  const sitioPublico = texto(import.meta.env.SITE) || enlaceSeguro(sitio.urlSitio);
+  if (!sitioPublico) return relativa;
+  return new URL(relativa, sitioPublico.endsWith("/") ? sitioPublico : `${sitioPublico}/`).toString();
 }
