@@ -2,6 +2,8 @@ type Modo = "relleno" | "pincel" | "borrador";
 
 const UMBRAL_LINEA = 176;
 const UMBRAL_HALO = 228;
+const CURSOR_LAPIZ =
+  'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\' viewBox=\'0 0 32 32\'%3E%3Cpath d=\'M2.4 29.6 L6.8 21.8 L23.6 5.1 L28.1 9.6 L11.3 26.3 Z\' fill=\'%23fffdf8\' stroke=\'%23fffdf8\' stroke-width=\'3.4\' stroke-linejoin=\'round\' stroke-linecap=\'round\'/%3E%3Cpath d=\'M2.6 29.4 L6.2 23.4 L9.4 26.6 Z\' fill=\'%231b140f\' stroke=\'%231b140f\' stroke-width=\'0.8\' stroke-linejoin=\'round\'/%3E%3Cpath d=\'M6.4 22.6 L9.8 26.8 L12.4 24.2 L9.0 20.0 Z\' fill=\'%23f4e2b8\' stroke=\'%231b140f\' stroke-width=\'1.15\' stroke-linejoin=\'round\'/%3E%3Cpath d=\'M9.2 19.8 L23.4 5.6 L27.2 9.4 L13.0 23.6 Z\' fill=\'%23f0c12e\' stroke=\'%231b140f\' stroke-width=\'1.15\' stroke-linejoin=\'round\'/%3E%3Cpath d=\'M11.4 19.4 L23.0 7.8\' fill=\'none\' stroke=\'%23fff4b0\' stroke-width=\'1.3\' stroke-linecap=\'round\'/%3E%3Cpath d=\'M22.6 4.8 L25.6 1.8 L29.8 6.0 L26.8 9.0 Z\' fill=\'%23ef8ea4\' stroke=\'%231b140f\' stroke-width=\'1.15\' stroke-linejoin=\'round\'/%3E%3Cpath d=\'M24.8 3.4 L28.2 6.8\' fill=\'none\' stroke=\'%23fffdf8\' stroke-width=\'1.1\' stroke-linecap=\'round\'/%3E%3C/svg%3E") 3 28, crosshair';
 
 function hexARgb(color: string): [number, number, number] {
   const limpio = color.trim();
@@ -122,7 +124,7 @@ export function iniciarTaller(raiz: HTMLElement): void {
       boton.setAttribute("aria-pressed", String(boton.dataset.modo === nuevo));
     });
     pinceles.hidden = nuevo === "relleno";
-    vista.style.cursor = nuevo === "relleno" ? "pointer" : "crosshair";
+    vista.style.cursor = CURSOR_LAPIZ;
   }
 
   function puntoDesdeEvento(evento: PointerEvent): { x: number; y: number } {
@@ -267,6 +269,7 @@ export function iniciarTaller(raiz: HTMLElement): void {
     ctxLineas.putImageData(lineas, 0, 0);
     listo = true;
     vista.classList.add("listo");
+    vista.style.cursor = CURSOR_LAPIZ;
     imagen.hidden = true;
     componer();
     sincronizar();
