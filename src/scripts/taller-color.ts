@@ -1,468 +1,369 @@
-type Caja = [number, number, number, number];
+type Modo = "relleno" | "pincel" | "borrador";
 
-type Celda = {
-  pixels: ArrayLike<number>;
-  color: string | null;
-  box?: Caja;
-  cy: number;
-  soft?: number;
-};
+const UMBRAL_LINEA = 176;
+const UMBRAL_HALO = 228;
 
-type PlanColor = {
-  seeds?: [number, number][];
-  boxes?: Caja[];
-  bg?: string;
-};
-
-const PLAN: Record<string, PlanColor> = {
-  "#ffce22": {
-    seeds: [
-      [275, 58],
-      [262, 118],
-      [285, 22],
-      [245, 37],
-      [325, 28],
-      [230, 75],
-      [352, 60],
-      [233, 115],
-      [272, 140],
-      [322, 135],
-      [355, 103],
-      [55, 565],
-      [255, 607],
-      [463, 580],
-      [455, 228],
-    ],
-  },
-  "#ff9638": {
-    seeds: [
-      [270, 470],
-      [360, 490],
-      [190, 515],
-      [290, 530],
-      [165, 555],
-    ],
-    boxes: [
-      [155, 440, 335, 505],
-      [320, 478, 395, 525],
-      [145, 490, 230, 528],
-      [255, 505, 345, 560],
-      [125, 530, 210, 572],
-    ],
-  },
-  "#df9d60": {
-    seeds: [
-      [390, 430],
-      [420, 250],
-      [375, 195],
-      [475, 195],
-      [388, 310],
-      [470, 360],
-      [360, 352],
-      [350, 340],
-    ],
-    boxes: [
-      [50, 400, 170, 530],
-      [355, 410, 475, 475],
-    ],
-  },
-  "#f35547": {
-    seeds: [
-      [450, 370],
-      [495, 380],
-      [485, 330],
-    ],
-    boxes: [
-      [420, 320, 515, 420],
-      [20, 535, 85, 600],
-    ],
-  },
-  "#bd82ea": {
-    boxes: [
-      [430, 205, 480, 250],
-      [225, 580, 285, 640],
-    ],
-  },
-  "#5360ed": { boxes: [[422, 528, 508, 618]] },
-  "#5cbd6c": {
-    seeds: [
-      [100, 170],
-      [60, 190],
-      [320, 450],
-      [405, 505],
-      [250, 520],
-      [140, 515],
-      [125, 540],
-    ],
-    boxes: [
-      [15, 595, 90, 644],
-      [420, 600, 500, 644],
-      [230, 630, 290, 644],
-      [5, 100, 210, 275],
-      [300, 430, 340, 470],
-      [385, 490, 425, 525],
-      [235, 505, 265, 535],
-      [125, 495, 160, 530],
-      [110, 530, 140, 560],
-    ],
-  },
-  "#75cdfb": { bg: "cielo" },
-};
-
-function tint(color: string, factor: number): string {
-  return `#${[1, 3, 5]
-    .map((indice) =>
-      Math.round(255 - (255 - parseInt(color.slice(indice, indice + 2), 16)) * factor)
-        .toString(16)
-        .padStart(2, "0"),
-    )
-    .join("")}`;
+function hexARgb(color: string): [number, number, number] {
+  const limpio = color.trim();
+  if (limpio.startsWith("#") && limpio.length === 7) {
+    return [
+      parseInt(limpio.slice(1, 3), 16),
+      parseInt(limpio.slice(3, 5), 16),
+      parseInt(limpio.slice(5, 7), 16),
+    ];
+  }
+  return [196, 162, 101];
 }
 
-function rgbOf(color: string | null): [number, number, number] {
-  if (!color) return [255, 255, 255];
-  return [
-    parseInt(color.slice(1, 3), 16),
-    parseInt(color.slice(3, 5), 16),
-    parseInt(color.slice(5, 7), 16),
-  ];
-}
-
-function colorDeBoton(boton: HTMLButtonElement): string {
-  return boton.style.getPropertyValue("--c").trim();
+function luminancia(r: number, g: number, b: number): number {
+  return 0.299 * r + 0.587 * g + 0.114 * b;
 }
 
 export function iniciarTaller(raiz: HTMLElement): void {
   const imagen = raiz.querySelector<HTMLImageElement>("[data-taller-imagen]");
-  const canvas = raiz.querySelector<HTMLCanvasElement>("[data-taller-lienzo]");
+  const vista = raiz.querySelector<HTMLCanvasElement>("[data-taller-lienzo]");
+  const pintura = raiz.querySelector<HTMLCanvasElement>("[data-taller-pintura]");
   const paleta = raiz.querySelector<HTMLElement>("[data-taller-paleta]");
+  const extra = raiz.querySelector<HTMLElement>("[data-taller-extra]");
+  const mas = raiz.querySelector<HTMLButtonElement>("[data-taller-mas]");
+  const custom = raiz.querySelector<HTMLInputElement>("[data-taller-custom]");
   const deshacer = raiz.querySelector<HTMLButtonElement>("[data-taller-deshacer]");
+  const rehacer = raiz.querySelector<HTMLButtonElement>("[data-taller-rehacer]");
   const reiniciar = raiz.querySelector<HTMLButtonElement>("[data-taller-reiniciar]");
-  if (!imagen || !canvas || !paleta || !deshacer || !reiniciar) return;
-
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return;
-
-  const ancho = canvas.width;
-  const alto = canvas.height;
-  const colores = [...paleta.querySelectorAll<HTMLButtonElement>("[data-color]")];
-  const areas = new Int32Array(ancho * alto).fill(-1);
-  const celdas: Celda[] = [];
-  const grupos: Record<string, Celda[]> = {};
-  const dueno = new Int32Array(ancho * alto).fill(-1);
-  const pintables: Celda[] = [];
-  const historial: [Celda, string | null][][] = [];
-  const calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  let activo: HTMLButtonElement | null = null;
-  let origen: ImageData | undefined;
-  let pintura: ImageData | undefined;
-  let ocupado = false;
-  let listo = false;
-  const pendientes: string[] = [];
-
-  function registrar(celda: Celda): void {
-    const indice = pintables.length;
-    pintables.push(celda);
-    for (let i = 0; i < celda.pixels.length; i += 1) {
-      dueno[celda.pixels[i]] = indice;
-    }
+  const descargar = raiz.querySelector<HTMLButtonElement>("[data-taller-descargar]");
+  const pinceles = raiz.querySelector<HTMLElement>("[data-taller-pinceles]");
+  if (
+    !imagen ||
+    !vista ||
+    !pintura ||
+    !paleta ||
+    !extra ||
+    !mas ||
+    !custom ||
+    !deshacer ||
+    !rehacer ||
+    !reiniciar ||
+    !descargar ||
+    !pinceles
+  ) {
+    return;
   }
 
-  function rellenar(celda: Celda, color: string | null): void {
-    if (!origen || !pintura) return;
-    const tono = color && celda.soft ? tint(color, celda.soft) : color;
-    const rgb = rgbOf(tono);
-    for (let i = 0; i < celda.pixels.length; i += 1) {
-      const pixel = celda.pixels[i];
-      for (let canal = 0; canal < 3; canal += 1) {
-        pintura.data[pixel * 4 + canal] =
-          (origen.data[pixel * 4 + canal] * rgb[canal]) / 255;
-      }
-    }
-    celda.color = color;
+  const ctxVista = vista.getContext("2d", { willReadFrequently: true });
+  const ctxPintura = pintura.getContext("2d", { willReadFrequently: true });
+  if (!ctxVista || !ctxPintura) return;
+
+  const ancho = vista.width;
+  const alto = vista.height;
+  const lienzoLineas = document.createElement("canvas");
+  lienzoLineas.width = ancho;
+  lienzoLineas.height = alto;
+  const ctxLineas = lienzoLineas.getContext("2d", { willReadFrequently: true });
+  if (!ctxLineas) return;
+
+  const barrera = new Uint8Array(ancho * alto);
+  const halo = new Uint8Array(ancho * alto);
+  const historial: ImageData[] = [];
+  const rehechos: ImageData[] = [];
+  const botonesColor = [
+    ...paleta.querySelectorAll<HTMLButtonElement>("[data-color]"),
+    ...extra.querySelectorAll<HTMLButtonElement>("[data-color]"),
+  ];
+
+  let modo: Modo = "relleno";
+  let color = "#f35547";
+  let grosor = 14;
+  let listo = false;
+  let dibujando = false;
+  let ultimoX = 0;
+  let ultimoY = 0;
+
+  function snapshot(): ImageData {
+    return ctxPintura.getImageData(0, 0, ancho, alto);
+  }
+
+  function guardarHistoria(): void {
+    historial.push(snapshot());
+    if (historial.length > 40) historial.shift();
+    rehechos.length = 0;
+    sincronizar();
   }
 
   function sincronizar(): void {
     deshacer.disabled = historial.length === 0;
-    reiniciar.disabled = !listo || pintables.every((celda) => celda.color === null);
-    colores.forEach((boton) => {
-      const color = colorDeBoton(boton);
-      const grupo = grupos[color];
-      boton.toggleAttribute(
-        "data-hecho",
-        Boolean(grupo && grupo.length > 0 && grupo.every((celda) => celda.color === color)),
-      );
+    rehacer.disabled = rehechos.length === 0;
+    const actual = ctxPintura.getImageData(0, 0, ancho, alto).data;
+    let sucio = false;
+    for (let i = 0; i < actual.length; i += 4) {
+      if (actual[i] < 250 || actual[i + 1] < 250 || actual[i + 2] < 250) {
+        sucio = true;
+        break;
+      }
+    }
+    reiniciar.disabled = !sucio;
+  }
+
+  function componer(): void {
+    ctxVista.clearRect(0, 0, ancho, alto);
+    ctxVista.drawImage(pintura, 0, 0);
+    ctxVista.drawImage(lienzoLineas, 0, 0);
+  }
+
+  function seleccionarColor(nuevo: string, origen?: HTMLButtonElement): void {
+    color = nuevo;
+    botonesColor.forEach((boton) => boton.setAttribute("aria-pressed", "false"));
+    if (origen) origen.setAttribute("aria-pressed", "true");
+    if (modo === "borrador") cambiarModo("relleno");
+  }
+
+  function cambiarModo(nuevo: Modo): void {
+    modo = nuevo;
+    raiz.querySelectorAll<HTMLButtonElement>("[data-modo]").forEach((boton) => {
+      boton.setAttribute("aria-pressed", String(boton.dataset.modo === nuevo));
     });
+    pinceles.hidden = nuevo === "relleno";
+    vista.style.cursor = nuevo === "relleno" ? "pointer" : "crosshair";
   }
 
-  function seleccionar(boton: HTMLButtonElement): void {
-    if (activo) activo.setAttribute("aria-pressed", "false");
-    activo = boton;
-    activo.setAttribute("aria-pressed", "true");
+  function puntoDesdeEvento(evento: PointerEvent): { x: number; y: number } {
+    const rect = vista.getBoundingClientRect();
+    const x = ((evento.clientX - rect.left) / rect.width) * ancho;
+    const y = ((evento.clientY - rect.top) / rect.height) * alto;
+    return { x, y };
   }
 
-  function pintarLienzo(): void {
-    if (!pintura) return;
-    ctx.putImageData(pintura, 0, 0);
-  }
+  function rellenar(sx: number, sy: number): void {
+    const x0 = Math.max(0, Math.min(ancho - 1, Math.floor(sx)));
+    const y0 = Math.max(0, Math.min(alto - 1, Math.floor(sy)));
+    let inicio = y0 * ancho + x0;
+    if (barrera[inicio]) {
+      let encontrado = -1;
+      for (let radio = 1; radio <= 4 && encontrado < 0; radio += 1) {
+        for (let dy = -radio; dy <= radio && encontrado < 0; dy += 1) {
+          for (let dx = -radio; dx <= radio && encontrado < 0; dx += 1) {
+            const nx = x0 + dx;
+            const ny = y0 + dy;
+            if (nx < 0 || ny < 0 || nx >= ancho || ny >= alto) continue;
+            const idx = ny * ancho + nx;
+            if (!barrera[idx]) encontrado = idx;
+          }
+        }
+      }
+      if (encontrado < 0) return;
+      inicio = encontrado;
+    }
 
-  function recortar(
-    x: number,
-    y: number,
-    caja: Caja,
-    fondo: Uint8Array,
-  ): number[] {
-    const salida: number[] = [];
-    const inicio = y * ancho + x;
-    if (fondo[inicio] !== 1) return salida;
+    const visto = new Uint8Array(ancho * alto);
     const pila = [inicio];
-    fondo[inicio] = 2;
+    visto[inicio] = 1;
+    const region: number[] = [];
+
     while (pila.length > 0) {
       const pixel = pila.pop();
       if (pixel === undefined) break;
-      const col = pixel % ancho;
-      const fila = (pixel - col) / ancho;
-      salida.push(pixel);
-      const vecinos: [number, number][] = [
-        [col + 1, fila],
-        [col - 1, fila],
-        [col, fila + 1],
-        [col, fila - 1],
+      region.push(pixel);
+      const x = pixel % ancho;
+      const y = (pixel - x) / ancho;
+      const vecinos = [
+        x > 0 ? pixel - 1 : -1,
+        x < ancho - 1 ? pixel + 1 : -1,
+        y > 0 ? pixel - ancho : -1,
+        y < alto - 1 ? pixel + ancho : -1,
       ];
-      for (const [nx, ny] of vecinos) {
-        if (nx < caja[0] || nx > caja[2] || ny < caja[1] || ny > caja[3]) continue;
-        const siguiente = ny * ancho + nx;
-        if (fondo[siguiente] === 1) {
-          fondo[siguiente] = 2;
-          pila.push(siguiente);
-        }
+      for (const siguiente of vecinos) {
+        if (siguiente < 0 || visto[siguiente] || barrera[siguiente]) continue;
+        visto[siguiente] = 1;
+        pila.push(siguiente);
       }
     }
-    return salida;
+
+    if (region.length < 4) return;
+    guardarHistoria();
+    const datos = ctxPintura.getImageData(0, 0, ancho, alto);
+    const [r, g, b] = hexARgb(color);
+    for (const pixel of region) {
+      const i = pixel * 4;
+      datos.data[i] = r;
+      datos.data[i + 1] = g;
+      datos.data[i + 2] = b;
+      datos.data[i + 3] = 255;
+    }
+
+    const dilatar = new Uint8Array(ancho * alto);
+    for (const pixel of region) dilatar[pixel] = 1;
+    for (let paso = 0; paso < 2; paso += 1) {
+      const extra: number[] = [];
+      for (let pixel = 0; pixel < dilatar.length; pixel += 1) {
+        if (!dilatar[pixel]) continue;
+        const x = pixel % ancho;
+        const y = (pixel - x) / ancho;
+        for (let dy = -1; dy <= 1; dy += 1) {
+          for (let dx = -1; dx <= 1; dx += 1) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= ancho || ny >= alto) continue;
+            const vecino = ny * ancho + nx;
+            if (dilatar[vecino] || (!halo[vecino] && !barrera[vecino])) continue;
+            extra.push(vecino);
+          }
+        }
+      }
+      for (const pixel of extra) {
+        dilatar[pixel] = 1;
+        const i = pixel * 4;
+        datos.data[i] = r;
+        datos.data[i + 1] = g;
+        datos.data[i + 2] = b;
+        datos.data[i + 3] = 255;
+      }
+    }
+
+    ctxPintura.putImageData(datos, 0, 0);
+    componer();
+    sincronizar();
+  }
+
+  function trazo(x: number, y: number, continuar: boolean): void {
+    ctxPintura.save();
+    ctxPintura.lineCap = "round";
+    ctxPintura.lineJoin = "round";
+    ctxPintura.lineWidth = modo === "borrador" ? grosor * 1.35 : grosor;
+    ctxPintura.strokeStyle = modo === "borrador" ? "#ffffff" : color;
+    ctxPintura.beginPath();
+    if (continuar) {
+      ctxPintura.moveTo(ultimoX, ultimoY);
+      ctxPintura.lineTo(x, y);
+    } else {
+      ctxPintura.moveTo(x, y);
+      ctxPintura.lineTo(x + 0.01, y);
+    }
+    ctxPintura.stroke();
+    ctxPintura.restore();
+    ultimoX = x;
+    ultimoY = y;
+    componer();
   }
 
   function preparar(): void {
-    ctx.drawImage(imagen, 0, 0, ancho, alto);
-    origen = ctx.getImageData(0, 0, ancho, alto);
-    pintura = ctx.getImageData(0, 0, ancho, alto);
-    const cola = new Int32Array(ancho * alto);
-    const rgba = origen.data;
-
-    for (let primero = 0; primero < ancho * alto; primero += 1) {
-      if (areas[primero] !== -1 || rgba[primero * 4] < 157) continue;
-      let frente = 0;
-      let colaFin = 1;
-      const id = celdas.length;
-      let x0 = ancho;
-      let y0 = alto;
-      let x1 = 0;
-      let y1 = 0;
-      cola[0] = primero;
-      areas[primero] = id;
-      while (frente < colaFin) {
-        const pixel = cola[frente];
-        frente += 1;
-        const col = pixel % ancho;
-        const fila = (pixel - col) / ancho;
-        if (col < x0) x0 = col;
-        if (col > x1) x1 = col;
-        if (fila < y0) y0 = fila;
-        if (fila > y1) y1 = fila;
-        const vecinos = [
-          pixel - ancho,
-          pixel + ancho,
-          col ? pixel - 1 : -1,
-          col < ancho - 1 ? pixel + 1 : -1,
-        ];
-        for (const siguiente of vecinos) {
-          if (
-            siguiente >= 0 &&
-            siguiente < ancho * alto &&
-            areas[siguiente] === -1 &&
-            rgba[siguiente * 4] >= 157
-          ) {
-            areas[siguiente] = id;
-            cola[colaFin] = siguiente;
-            colaFin += 1;
-          }
-        }
-      }
-      celdas.push({
-        pixels: cola.slice(0, colaFin),
-        color: null,
-        box: [x0, y0, x1, y1],
-        cy: (y0 + y1) / 2,
-      });
-    }
-
-    const fondo = celdas.reduce((mayor, celda) =>
-      celda.pixels.length > mayor.pixels.length ? celda : mayor,
-    );
-    const enFondo = new Uint8Array(ancho * alto);
-    for (let i = 0; i < fondo.pixels.length; i += 1) {
-      enFondo[fondo.pixels[i]] = 1;
-    }
-
-    const copa = recortar(100, 170, [0, 95, 215, 250], enFondo);
-    const tronco = recortar(85, 295, [55, 251, 140, 321], enFondo);
-    const cielo: number[] = [];
-    const prado: number[] = [];
-    for (let i = 0; i < fondo.pixels.length; i += 1) {
-      const pixel = fondo.pixels[i];
-      if (enFondo[pixel] !== 1) continue;
-      if (((pixel / ancho) | 0) < 322) cielo.push(pixel);
-      else prado.push(pixel);
-    }
-
-    const celdaCielo: Celda = { pixels: cielo, color: null, cy: 0, soft: 0.5 };
-    const celdaPrado: Celda = { pixels: prado, color: null, cy: 400, soft: 0.45 };
-    const tomadas = new Set<Celda>([fondo]);
-
-    for (const [color, plan] of Object.entries(PLAN)) {
-      const lista: Celda[] = [];
-      grupos[color] = lista;
-      for (const [x, y] of plan.seeds ?? []) {
-        let encontrada: Celda | null = null;
-        for (let radio = 0; radio <= 8 && !encontrada; radio += 1) {
-          for (let dy = -radio; dy <= radio && !encontrada; dy += 1) {
-            for (let dx = -radio; dx <= radio && !encontrada; dx += 1) {
-              const id = areas[(y + dy) * ancho + x + dx];
-              if (id >= 0 && celdas[id] !== fondo && celdas[id].pixels.length >= 10) {
-                encontrada = celdas[id];
-              }
-            }
-          }
-        }
-        if (encontrada && !tomadas.has(encontrada)) {
-          tomadas.add(encontrada);
-          lista.push(encontrada);
-        }
+    ctxPintura.fillStyle = "#ffffff";
+    ctxPintura.fillRect(0, 0, ancho, alto);
+    ctxLineas.clearRect(0, 0, ancho, alto);
+    ctxLineas.drawImage(imagen, 0, 0, ancho, alto);
+    const origen = ctxLineas.getImageData(0, 0, ancho, alto);
+    const lineas = ctxLineas.createImageData(ancho, alto);
+    for (let i = 0; i < ancho * alto; i += 1) {
+      const o = i * 4;
+      const lum = luminancia(origen.data[o], origen.data[o + 1], origen.data[o + 2]);
+      barrera[i] = lum < UMBRAL_LINEA ? 1 : 0;
+      halo[i] = lum < UMBRAL_HALO ? 1 : 0;
+      if (lum < 245) {
+        const alpha = Math.max(0, Math.min(255, Math.round((245 - lum) * 1.35)));
+        lineas.data[o] = 20;
+        lineas.data[o + 1] = 16;
+        lineas.data[o + 2] = 12;
+        lineas.data[o + 3] = alpha;
       }
     }
-
-    for (const [color, plan] of Object.entries(PLAN)) {
-      for (const [a, b, c, d] of plan.boxes ?? []) {
-        for (const celda of celdas) {
-          if (tomadas.has(celda) || celda.pixels.length < 6 || !celda.box) continue;
-          const [x0, y0, x1, y1] = celda.box;
-          if (x0 >= a && y0 >= b && x1 <= c && y1 <= d) {
-            tomadas.add(celda);
-            grupos[color].push(celda);
-          }
-        }
-      }
-    }
-
-    grupos["#75cdfb"].push(celdaCielo);
-    grupos["#5cbd6c"].push(celdaPrado);
-    const celdaCopa: Celda | null =
-      copa.length > 0 ? { pixels: copa, color: null, cy: 170 } : null;
-    const celdaTronco: Celda | null =
-      tronco.length > 0 ? { pixels: tronco, color: null, cy: 290 } : null;
-    if (celdaCopa) grupos["#5cbd6c"].push(celdaCopa);
-    if (celdaTronco) grupos["#df9d60"].push(celdaTronco);
-
-    for (const grupo of Object.values(grupos)) {
-      grupo.sort((a, b) => a.cy - b.cy);
-    }
-
-    for (const celda of celdas) {
-      if (celda !== fondo) registrar(celda);
-    }
-    registrar(celdaCielo);
-    registrar(celdaPrado);
-    if (celdaCopa) registrar(celdaCopa);
-    if (celdaTronco) registrar(celdaTronco);
-
+    ctxLineas.putImageData(lineas, 0, 0);
     listo = true;
-    canvas.classList.add("listo");
+    vista.classList.add("listo");
+    imagen.hidden = true;
+    componer();
     sincronizar();
   }
 
-  function aplicarGrupo(color: string): void {
-    if (ocupado) {
-      pendientes.push(color);
-      return;
-    }
-    const lista = (grupos[color] ?? []).filter((celda) => celda.color !== color);
-    if (!lista.length) {
-      const siguiente = pendientes.shift();
-      if (siguiente) aplicarGrupo(siguiente);
-      return;
-    }
-    historial.push(lista.map((celda) => [celda, celda.color]));
-    if (calma) {
-      lista.forEach((celda) => rellenar(celda, color));
-      pintarLienzo();
-      sincronizar();
-      return;
-    }
-    ocupado = true;
-    let indice = 0;
-    const porPaso = Math.max(1, Math.ceil(lista.length / 14));
-    const paso = () => {
-      for (let n = 0; n < porPaso && indice < lista.length; n += 1) {
-        rellenar(lista[indice], color);
-        indice += 1;
-      }
-      pintarLienzo();
-      if (indice < lista.length) {
-        window.requestAnimationFrame(() => {
-          window.setTimeout(paso, 28);
-        });
-      } else {
-        ocupado = false;
-        sincronizar();
-        const siguiente = pendientes.shift();
-        if (siguiente) aplicarGrupo(siguiente);
-      }
-    };
-    paso();
-  }
-
-  colores.forEach((boton) => {
+  botonesColor.forEach((boton) => {
     boton.addEventListener("click", () => {
-      seleccionar(boton);
-      aplicarGrupo(colorDeBoton(boton));
+      seleccionarColor(boton.style.getPropertyValue("--c").trim(), boton);
     });
   });
 
-  canvas.addEventListener("click", (evento) => {
-    if (!activo || !listo || ocupado) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = Math.floor((ancho * (evento.clientX - rect.left)) / rect.width);
-    const y = Math.floor((alto * (evento.clientY - rect.top)) / rect.height);
-    if (x < 0 || y < 0 || x >= ancho || y >= alto) return;
-    const indice = dueno[y * ancho + x];
-    const celda = indice >= 0 ? pintables[indice] : undefined;
-    const color = colorDeBoton(activo);
-    if (!celda || celda.pixels.length < 10 || celda.color === color) return;
-    historial.push([[celda, celda.color]]);
-    rellenar(celda, color);
-    pintarLienzo();
+  custom.addEventListener("input", () => {
+    seleccionarColor(custom.value);
+  });
+
+  mas.addEventListener("click", () => {
+    const abierto = mas.getAttribute("aria-expanded") === "true";
+    mas.setAttribute("aria-expanded", String(!abierto));
+    extra.hidden = abierto;
+  });
+
+  raiz.querySelectorAll<HTMLButtonElement>("[data-modo]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const nuevo = boton.dataset.modo;
+      if (nuevo === "relleno" || nuevo === "pincel" || nuevo === "borrador") {
+        cambiarModo(nuevo);
+      }
+    });
+  });
+
+  raiz.querySelectorAll<HTMLButtonElement>("[data-grosor]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      grosor = Number(boton.dataset.grosor ?? "14");
+      raiz.querySelectorAll<HTMLButtonElement>("[data-grosor]").forEach((otro) => {
+        otro.setAttribute("aria-pressed", String(otro === boton));
+      });
+    });
+  });
+
+  vista.addEventListener("pointerdown", (evento) => {
+    if (!listo) return;
+    vista.setPointerCapture(evento.pointerId);
+    const punto = puntoDesdeEvento(evento);
+    if (modo === "relleno") {
+      rellenar(punto.x, punto.y);
+      return;
+    }
+    guardarHistoria();
+    dibujando = true;
+    trazo(punto.x, punto.y, false);
+  });
+
+  vista.addEventListener("pointermove", (evento) => {
+    if (!dibujando || modo === "relleno") return;
+    const punto = puntoDesdeEvento(evento);
+    trazo(punto.x, punto.y, true);
+  });
+
+  const terminar = () => {
+    if (!dibujando) return;
+    dibujando = false;
+    sincronizar();
+  };
+  vista.addEventListener("pointerup", terminar);
+  vista.addEventListener("pointercancel", terminar);
+
+  deshacer.addEventListener("click", () => {
+    const previo = historial.pop();
+    if (!previo) return;
+    rehechos.push(snapshot());
+    ctxPintura.putImageData(previo, 0, 0);
+    componer();
     sincronizar();
   });
 
-  deshacer.addEventListener("click", () => {
-    if (ocupado || historial.length === 0) return;
-    const paso = historial.pop();
-    if (!paso) return;
-    for (let i = paso.length - 1; i >= 0; i -= 1) {
-      rellenar(paso[i][0], paso[i][1]);
-    }
-    pintarLienzo();
+  rehacer.addEventListener("click", () => {
+    const siguiente = rehechos.pop();
+    if (!siguiente) return;
+    historial.push(snapshot());
+    ctxPintura.putImageData(siguiente, 0, 0);
+    componer();
     sincronizar();
   });
 
   reiniciar.addEventListener("click", () => {
-    if (ocupado || !origen || !pintura) return;
-    pendientes.length = 0;
-    pintura.data.set(origen.data);
-    for (const celda of pintables) celda.color = null;
-    historial.length = 0;
-    pintarLienzo();
+    guardarHistoria();
+    ctxPintura.fillStyle = "#ffffff";
+    ctxPintura.fillRect(0, 0, ancho, alto);
+    componer();
     sincronizar();
+  });
+
+  descargar.addEventListener("click", () => {
+    const enlace = document.createElement("a");
+    enlace.href = vista.toDataURL("image/png");
+    enlace.download = "capy-mi-dibujo.png";
+    enlace.click();
   });
 
   const arrancar = () => {

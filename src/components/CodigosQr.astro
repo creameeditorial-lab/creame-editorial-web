@@ -1,0 +1,72 @@
+---
+import { conBase } from "../lib/sitio";
+
+const codigos = [
+  {
+    src: "/qr/qr-libro-colorear-capy.svg",
+    href: "https://creameeditorial.gumroad.com/l/capy-libro-para-colorear-coloring-printable-book",
+    tituloEs: "Libro para colorear",
+    tituloEn: "Coloring book",
+    detalleEs: "38 páginas · PDF · USD 6.99",
+    detalleEn: "38 pages · PDF · USD 6.99",
+    alt: "Código QR del libro para colorear de Capy / QR code for Capy's coloring book",
+  },
+  {
+    src: "/qr/qr-mini-cuaderno-gratis-capy.svg",
+    href: "https://creameeditorial.gumroad.com/l/capy-mini-cuaderno-gratis-mini-free-pack",
+    tituloEs: "Mini-Cuaderno Gratis",
+    tituloEn: "Free Mini-Pack",
+    detalleEs: "7 páginas · PDF · USD 0+",
+    detalleEn: "7 pages · PDF · USD 0+",
+    alt: "Código QR del Mini-Cuaderno Gratis de Capy / QR code for Capy's free mini-pack",
+  },
+  {
+    src: "/qr/qr-tienda-creame-editorial.svg",
+    href: "https://creameeditorial.gumroad.com",
+    tituloEs: "Tienda CreaMe Editorial",
+    tituloEn: "CreaMe Editorial store",
+    detalleEs: "Todos los libros y recursos en Gumroad",
+    detalleEn: "Every book and resource on Gumroad",
+    alt: "Código QR de la tienda de CreaMe Editorial / QR code for the CreaMe Editorial store",
+  },
+];
+---
+
+<section class="seccion fondo-suave" id="qr">
+  <div class="contenedor">
+    <div class="centrado lectura" data-revelar>
+      <span class="antetitulo">QR · Gumroad</span>
+      <h2>
+        <span class="t-es">Escanea y llévate a Capy</span>
+        <span class="t-en">Scan and take Capy home</span>
+      </h2>
+      <p>
+        <span class="t-es">Si estás en la computadora, apunta la cámara del celular al código. También puedes tocar el enlace.</span>
+        <span class="t-en">On a computer, point your phone camera at the code. You can also tap the link.</span>
+      </p>
+    </div>
+    <div class="qr-grid">
+      {
+        codigos.map((codigo) => (
+          <article class="qr-tarjeta" data-revelar>
+            <a class="qr-marco" href={codigo.href} rel="noopener noreferrer" target="_blank">
+              <img src={conBase(codigo.src)} alt={codigo.alt} width="220" height="220" />
+            </a>
+            <h3>
+              <span class="t-es">{codigo.tituloEs}</span>
+              <span class="t-en">{codigo.tituloEn}</span>
+            </h3>
+            <p>
+              <span class="t-es">{codigo.detalleEs}</span>
+              <span class="t-en">{codigo.detalleEn}</span>
+            </p>
+            <a class="enlace-tarjeta" href={codigo.href} rel="noopener noreferrer" target="_blank">
+              <span class="t-es">Abrir enlace →</span>
+              <span class="t-en">Open link →</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

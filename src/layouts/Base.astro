@@ -35,7 +35,7 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-idioma="es" data-tema="claro">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,6 +62,18 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Nunito+Sans:wght@400;650;750;800&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      try {
+        const tema = localStorage.getItem("creame-tema");
+        const idioma = localStorage.getItem("creame-idioma");
+        if (tema === "oscuro" || tema === "claro") document.documentElement.dataset.tema = tema;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.tema = "oscuro";
+        if (idioma === "en") {
+          document.documentElement.dataset.idioma = "en";
+          document.documentElement.lang = "en";
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div class="fondo-juego" aria-hidden="true">
@@ -71,6 +83,18 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
     </div>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <header class="cabecera">
+      <svg class="cabecera-adorno cabecera-adorno-izq" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="#FCFAF7" stroke="#C4A265" stroke-width="1.4">
+          <ellipse cx="32" cy="14" rx="7" ry="12"></ellipse>
+          <ellipse cx="32" cy="50" rx="7" ry="12"></ellipse>
+          <ellipse cx="14" cy="32" rx="12" ry="7"></ellipse>
+          <ellipse cx="50" cy="32" rx="12" ry="7"></ellipse>
+        </g>
+        <circle cx="32" cy="32" r="8" fill="#E8D2A3" stroke="#8B6A3E" stroke-width="1.4"></circle>
+      </svg>
+      <svg class="cabecera-adorno cabecera-adorno-der" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M12 46 C 18 18, 42 10, 54 16 C 46 28, 40 40, 28 52 C 22 46, 16 48, 12 46 Z" fill="#E8D2A3" stroke="#8B6A3E" stroke-width="1.6"></path>
+      </svg>
       <div class="contenedor">
         <a class="marca" href={conBase("/")}>
           <img
@@ -81,15 +105,23 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
           />
           <span>CreaMe Editorial</span>
         </a>
-        <button
-          class="menu-boton"
-          type="button"
-          aria-expanded="false"
-          aria-controls="menu-principal"
-        >
-          <span class="icono" aria-hidden="true"></span>
-          Menú
-        </button>
+        <div class="cabecera-acciones">
+          <button class="chip-toggle" type="button" data-idioma-toggle aria-pressed="false">ES / EN</button>
+          <button class="chip-toggle" type="button" data-tema-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro / Switch to dark mode">
+            <span class="t-es">Tema</span>
+            <span class="t-en">Theme</span>
+          </button>
+          <button
+            class="menu-boton"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-principal"
+          >
+            <span class="icono" aria-hidden="true"></span>
+            <span class="t-es">Menú</span>
+            <span class="t-en">Menu</span>
+          </button>
+        </div>
         <nav class="menu" id="menu-principal" aria-label="Menú principal">
           <ul>
             {
@@ -99,7 +131,8 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
                     href={conBase(item.href)}
                     aria-current={rutaActual(ruta, item.href) ? "page" : undefined}
                   >
-                    {item.etiqueta}
+                    <span class="t-es">{item.etiquetaEs}</span>
+                    <span class="t-en">{item.etiquetaEn}</span>
                   </a>
                 </li>
               ))
@@ -125,39 +158,52 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
             </p>
             <p>
               <strong>{sitio.nombre}</strong><br />
-              {sitio.lema}
+              <span class="t-es">{sitio.lema}</span>
+              <span class="t-en">Books and creative activities for children ages 3 to 7.</span>
             </p>
           </div>
           <nav aria-label="Enlaces del pie">
-            <h2>Explora</h2>
+            <h2>
+              <span class="t-es">Explora</span>
+              <span class="t-en">Explore</span>
+            </h2>
             <ul>
-              <li><a href={conBase("/")}>Inicio</a></li>
-              <li><a href={conBase("/colorear")}>Colorear con Capy</a></li>
-              <li><a href={conBase("/libros")}>Libros y recursos</a></li>
+              <li><a href={conBase("/")}><span class="t-es">Inicio</span><span class="t-en">Home</span></a></li>
+              <li><a href={conBase("/colorear")}><span class="t-es">Colorear con Capy</span><span class="t-en">Color with Capy</span></a></li>
+              <li><a href={conBase("/libros")}><span class="t-es">Libros y recursos</span><span class="t-en">Books and resources</span></a></li>
               <li><a href={conBase("/libros/capy")}>Capy</a></li>
-              <li><a href={conBase("/blog")}>Blog y vlog</a></li>
-              <li><a href={conBase("/preguntas")}>Preguntas frecuentes</a></li>
-              <li><a href={conBase("/sobre")}>Sobre la editorial</a></li>
-              <li><a href={conBase("/contacto")}>Contacto</a></li>
+              <li><a href={conBase("/blog")}><span class="t-es">Blog y vlog</span><span class="t-en">Blog and vlog</span></a></li>
+              <li><a href={conBase("/preguntas")}><span class="t-es">Preguntas frecuentes</span><span class="t-en">FAQ</span></a></li>
+              <li><a href={conBase("/sobre")}><span class="t-es">Sobre la editorial</span><span class="t-en">About the publisher</span></a></li>
+              <li><a href={conBase("/contacto")}><span class="t-es">Contacto</span><span class="t-en">Contact</span></a></li>
             </ul>
           </nav>
           <div>
-            <h2>Contacto</h2>
+            <h2>
+              <span class="t-es">Contacto</span>
+              <span class="t-en">Contact</span>
+            </h2>
             {
               correo ? (
                 <p>
-                  Escríbenos a <a href={`mailto:${correo}`}>{correo}</a>
+                  <span class="t-es">Escríbenos a </span>
+                  <span class="t-en">Write to us at </span>
+                  <a href={`mailto:${correo}`}>{correo}</a>
                 </p>
               ) : (
                 <p>
-                  <a href={conBase("/contacto")}>Ir a la página de contacto</a>
+                  <a href={conBase("/contacto")}>
+                    <span class="t-es">Ir a la página de contacto</span>
+                    <span class="t-en">Go to the contact page</span>
+                  </a>
                 </p>
               )
             }
             {
               tienda && (
                 <p>
-                  Tienda:{" "}
+                  <span class="t-es">Tienda: </span>
+                  <span class="t-en">Store: </span>
                   <a href={tienda} rel="noopener noreferrer" target="_blank">
                     Gumroad
                   </a>
@@ -183,22 +229,8 @@ const canonica = urlAbsoluta(ruta === "/" ? "/" : ruta);
       </div>
     </footer>
     <script>
-      const boton = document.querySelector(".menu-boton");
-      const menu = document.getElementById("menu-principal");
-      if (boton instanceof HTMLButtonElement && menu) {
-        boton.addEventListener("click", () => {
-          const abierto = boton.getAttribute("aria-expanded") === "true";
-          boton.setAttribute("aria-expanded", String(!abierto));
-          menu.classList.toggle("abierto", !abierto);
-        });
-        document.addEventListener("keydown", (evento) => {
-          if (evento.key === "Escape" && boton.getAttribute("aria-expanded") === "true") {
-            boton.setAttribute("aria-expanded", "false");
-            menu.classList.remove("abierto");
-            boton.focus();
-          }
-        });
-      }
+      import { iniciarInterfaz } from "../scripts/interfaz";
+      iniciarInterfaz();
     </script>
   </body>
 </html>

@@ -1,0 +1,42 @@
+---
+import { conBase } from "../lib/sitio";
+import { productosCapy } from "../lib/productos";
+---
+
+<div class="aviso-cupon" data-revelar>
+  <p>
+    <span class="t-es">Lanzamiento: el código <strong>CAPYGUMROAD</strong> da USD 2 de descuento en las ediciones de pago.</span>
+    <span class="t-en">Launch offer: code <strong>CAPYGUMROAD</strong> takes USD 2 off paid editions.</span>
+  </p>
+</div>
+<div class="opciones productos-capy">
+  {
+    productosCapy.map((producto) => (
+      <article class:list={["opcion", "producto-capy", producto.clase]} data-revelar>
+        <div class="marco-completo">
+          <img src={conBase(producto.imagen)} alt={producto.imagenAlt} loading="lazy" />
+        </div>
+        <h3>
+          <span class="t-es">{producto.nombreEs}</span>
+          <span class="t-en">{producto.nombreEn}</span>
+        </h3>
+        <p>
+          <span class="t-es">{producto.detalleEs}</span>
+          <span class="t-en">{producto.detalleEn}</span>
+        </p>
+        <p class="meta">
+          <span class="t-es">Valores y bilingüe ES/EN</span>
+          <span class="t-en">Values learning · bilingual ES/EN</span>
+        </p>
+        <p class="precio">{producto.precio}</p>
+        {producto.precioPromo && <p class="nota-oferta">{producto.precioPromo}</p>}
+        <div class="botones">
+          <a class="boton boton-principal" href={producto.href} rel="noopener noreferrer" target="_blank">
+            <span class="t-es">{producto.ctaEs}</span>
+            <span class="t-en">{producto.ctaEn}</span>
+          </a>
+        </div>
+      </article>
+    ))
+  }
+</div>

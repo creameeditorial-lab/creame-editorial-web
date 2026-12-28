@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Amigos from "../../components/Amigos.astro";
+import CatalogoCapy from "../../components/CatalogoCapy.astro";
 import Decoracion from "../../components/Decoracion.astro";
 import { conBase, enlaceProducto, tiendaOficial } from "../../lib/sitio";
 
@@ -22,11 +23,17 @@ const tienda = tiendaOficial();
     <Decoracion src={conBase("/imagenes/flores-prado.png")} class="deco-flor deco-flor-izq" ancho={424} alto={334} />
     <Decoracion src={conBase("/imagenes/lapiz-color.png")} class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
     <div class="contenedor">
-      <span class="antetitulo">Catálogo</span>
-      <h1>Libros y recursos</h1>
+      <span class="antetitulo">
+        <span class="t-es">Catálogo</span>
+        <span class="t-en">Catalog</span>
+      </span>
+      <h1>
+        <span class="t-es">Libros y recursos</span>
+        <span class="t-en">Books and resources</span>
+      </h1>
       <p class="lectura">
-        Aquí encuentras los libros de CreaMe Editorial. Cada ficha muestra la historia, la muestra
-        y las opciones disponibles.
+        <span class="t-es">Aquí encuentras los libros de CreaMe Editorial. Cada ficha muestra la historia, la muestra y las opciones disponibles.</span>
+        <span class="t-en">Here you will find CreaMe Editorial books. Each page shows the story, sample pages, and available editions.</span>
       </p>
       <div class="fila-insignias" aria-hidden="true">
         <img src={conBase("/imagenes/linea-capy.png")} alt="" width="62" height="93" />
@@ -88,7 +95,10 @@ const tienda = tiendaOficial();
           </p>
         )
       }
-      <h2 style="margin-top:2.2rem">Los amigos del primer libro</h2>
+      <h2 style="margin-top:2.2rem">
+        <span class="t-es">Los amigos del primer libro</span>
+        <span class="t-en">Friends from the first book</span>
+      </h2>
       <Amigos />
       <figure class="figura banner-ilustrado">
         <img
@@ -102,4 +112,5 @@ const tienda = tiendaOficial();
       </figure>
     </div>
   </section>
+  <CatalogoCapy />
 </Base>

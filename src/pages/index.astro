@@ -3,10 +3,12 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Adorno from "../components/Adorno.astro";
 import Amigos from "../components/Amigos.astro";
+import CodigosQr from "../components/CodigosQr.astro";
 import Decoracion from "../components/Decoracion.astro";
 import Galeria from "../components/Galeria.astro";
+import ProductosCapy from "../components/ProductosCapy.astro";
 import TallerColor from "../components/TallerColor.astro";
-import { conBase, enlaceProducto, enlaceSeguro, sitio, tiendaOficial } from "../lib/sitio";
+import { conBase, enlaceProducto, sitio, tiendaOficial } from "../lib/sitio";
 
 const libros = (await getCollection("libros", ({ data }) => data.publicado)).sort(
   (a, b) => a.data.orden - b.data.orden,
@@ -15,17 +17,22 @@ const capy = libros.find((libro) => libro.id === "capy") ?? libros[0];
 const entradas = (await getCollection("blog", ({ data }) => data.publicado)).sort(
   (a, b) => b.data.fecha.localeCompare(a.data.fecha),
 );
-const muestraDescarga = enlaceSeguro(sitio.muestraDescarga);
 const enlaceLibro = enlaceProducto("capy-pdf");
-const enlaceMini = enlaceProducto("capy-mini") || muestraDescarga;
-const enlaceCuento = enlaceProducto("capy-ilustrado");
-const enlacePaquete = enlaceProducto("capy-paquete");
-const enlaceAula = enlaceProducto("capy-aula");
+const enlaceMini = enlaceProducto("capy-mini");
 const tienda = tiendaOficial();
 const muestrasInicio = capy?.data.muestras.filter((muestra) =>
   muestra.src.includes("conoce-a-los-amigos") ||
   muestra.src.includes("muestra-colorear-una-pequena-ayuda"),
 ) ?? [];
+
+const valores = [
+  { es: "Amistad", en: "Friendship" },
+  { es: "Ayuda mutua", en: "Mutual help" },
+  { es: "Cooperación", en: "Cooperation" },
+  { es: "Empatía", en: "Empathy" },
+  { es: "Escucha", en: "Listening" },
+  { es: "Gratitud", en: "Gratitude" },
+];
 ---
 
 <Base
@@ -37,273 +44,216 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
   <section class="seccion seccion-hero">
     <Adorno tipo="margarita" class="adorno-hero" />
     <Adorno tipo="hoja" class="adorno-hoja" />
-    <Decoracion src={conBase("/imagenes/mariposa-rosa.png")} class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
-    <Decoracion src={conBase("/imagenes/mariposa-amarilla.png")} class="deco-mariposa deco-mariposa-dos" ancho={46} alto={54} />
-    <Decoracion src={conBase("/imagenes/lapiz-color.png")} class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
+    <Decoracion src="/imagenes/mariposa-rosa.png" class="deco-mariposa deco-mariposa-hero" ancho={64} alto={56} />
+    <Decoracion src="/imagenes/mariposa-amarilla.png" class="deco-mariposa deco-mariposa-dos" ancho={46} alto={54} />
+    <Decoracion src="/imagenes/lapiz-color.png" class="deco-lapiz deco-lapiz-hero" ancho={44} alto={54} />
     <div class="contenedor dos-col">
       <div>
-        <span class="antetitulo">CreaMe Editorial</span>
-        <h1>Colorea con Capy, una pequeña capibara que descubre que juntos es mejor</h1>
+        <span class="antetitulo">CreaMe Editorial · Quito</span>
+        <h1>
+          <span class="t-es">Colorea con Capy, una pequeña capibara que descubre que juntos es mejor</span>
+          <span class="t-en">Color with Capy, a little capybara who learns that together is better</span>
+        </h1>
         <p>
-          Un libro bilingüe para colorear (inglés y español en cada página), en PDF imprimible,
-          pensado para niñas y niños desde 3 años. El enfoque es el aprendizaje en valores y el
-          bilingüismo: amistad, ayuda mutua, cooperación, empatía, escucha y respeto. Ideal para
-          compartir en casa o en el aula.
+          <span class="t-es">Enfoque en aprendizaje en valores y bilingüe (español–inglés): amistad, ayuda mutua, cooperación, empatía, escucha y gratitud. Un libro imprimible para niñas y niños desde 3 años, en casa o en el aula.</span>
+          <span class="t-en">A focus on values learning and bilingual Spanish–English: friendship, mutual help, cooperation, empathy, listening, and gratitude. A printable book for ages 3+, at home or in the classroom.</span>
         </p>
+        <div class="aviso-cupon">
+          <p>
+            <span class="t-es">Lanzamiento: usa <strong>CAPYGUMROAD</strong> y ahorra USD 2 en las ediciones de pago.</span>
+            <span class="t-en">Launch offer: use <strong>CAPYGUMROAD</strong> and save USD 2 on paid editions.</span>
+          </p>
+        </div>
         <div class="botones">
-          <a class="boton boton-principal" href={conBase("/colorear")}>Colorea con Capy en línea</a>
-          <a class="boton boton-secundario" href={conBase("/libros/capy")}>Conoce a Capy</a>
+          <a class="boton boton-principal" href={conBase("/colorear")}>
+            <span class="t-es">Colorea con Capy en línea</span>
+            <span class="t-en">Color with Capy online</span>
+          </a>
+          <a class="boton boton-secundario" href={conBase("/libros/capy")}>
+            <span class="t-es">Conoce a Capy</span>
+            <span class="t-en">Meet Capy</span>
+          </a>
           {
             enlaceLibro && (
               <a class="boton boton-principal" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
-                Comprar el libro en Gumroad
+                <span class="t-es">Comprar el libro · USD 6.99</span>
+                <span class="t-en">Buy the book · USD 6.99</span>
               </a>
             )
           }
           {
             enlaceMini && (
               <a class="boton boton-secundario" href={enlaceMini} rel="noopener noreferrer" target="_blank">
-                Descargar el mini-cuaderno gratis
+                <span class="t-es">Mini-cuaderno gratis</span>
+                <span class="t-en">Free mini-pack</span>
               </a>
             )
           }
-          <a class="boton boton-secundario" href={conBase("/libros/capy#formatos")}>Ver formatos y versiones</a>
-          <a class="boton boton-secundario" href={conBase("/libros/capy#muestra")}>Ver la muestra</a>
         </div>
-        <p class="meta" style="margin-top:1rem">
-          Tomo bilingüe #1 · Libro para colorear en PDF · 38 páginas · Ages / Edad +3
-        </p>
-        <p class="meta">
-          El libro para colorear en PDF cuesta USD 6.99. En el lanzamiento, el código CAPYGUMROAD da $2 de descuento (USD 4.99) para las primeras 20 personas.
-          También hay mini-cuaderno gratis, cuento ilustrado a color, paquete dúo y licencia de aula.
-          <a href={conBase("/libros/capy#formatos")}>Ver formatos y versiones</a>
-          {
-            tienda && (
-              <>
-                {" "}
-                <a href={tienda} rel="noopener noreferrer" target="_blank">Visitar la tienda en Gumroad</a>
-              </>
-            )
-          }
-        </p>
       </div>
       <figure class="figura portada">
         <img
           src={conBase("/imagenes/portada-capy.jpg")}
           alt="Portada de «Capy: Better Together! / Capy: ¡Juntos es Mejor!», tomo bilingüe #1: Capy, la capibara con mochila y una margarita, junto a un conejo, un patito y una ardilla en un prado con flores; Ages / Edad +3"
-          width="800"
-          height="1280"
+          width="742"
+          height="1148"
         />
       </figure>
     </div>
   </section>
 
-  <section class="seccion fondo-suave" id="colorear">
+  <section class="seccion fondo-suave" id="valores">
+    <div class="contenedor">
+      <div class="centrado lectura" data-revelar>
+        <span class="antetitulo">Valores · Values · ES/EN</span>
+        <h2>
+          <span class="t-es">Aprender valores mientras se colorea</span>
+          <span class="t-en">Learning values while coloring</span>
+        </h2>
+        <p>
+          <span class="t-es">Cada escena de Capy abre una conversación sencilla sobre cómo nos tratamos.</span>
+          <span class="t-en">Each Capy scene opens a simple conversation about how we treat one another.</span>
+        </p>
+      </div>
+      <div class="valores-grid">
+        {
+          valores.map((valor) => (
+            <article class="valor-tarjeta" data-revelar>
+              <h3>
+                <span class="t-es">{valor.es}</span>
+                <span class="t-en">{valor.en}</span>
+              </h3>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="colorear">
+    <div class="contenedor">
+      <div class="cta-colorear" data-revelar>
+        <div>
+          <span class="antetitulo">Taller de color · Coloring studio</span>
+          <h2>
+            <span class="t-es">Tú eliges qué pintar</span>
+            <span class="t-en">You choose what to paint</span>
+          </h2>
+          <p>
+            <span class="t-es">En el taller en línea, eliges el color y luego tocas el dibujo: bote de pintura, pincel o borrador. Nada se pinta solo.</span>
+            <span class="t-en">In the online studio you pick a color, then tap the drawing: paint bucket, brush, or eraser. Nothing paints itself.</span>
+          </p>
+          <div class="botones">
+            <a class="boton boton-principal" href={conBase("/colorear")}>
+              <span class="t-es">Abrir el taller de color</span>
+              <span class="t-en">Open the coloring studio</span>
+            </a>
+          </div>
+        </div>
+        <figure class="figura">
+          <img
+            src={conBase("/imagenes/taller-colorear-oh-no.png")}
+            alt="Página para colorear de Capy y Tone"
+            width="550"
+            height="644"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion fondo-suave">
     <div class="contenedor taller-inicio">
       <div>
-        <span class="antetitulo">Taller de color</span>
-        <h2>Prueba a colorear con Capy y Tone</h2>
+        <span class="antetitulo">Prueba aquí · Try it here</span>
+        <h2>
+          <span class="t-es">Un primer dibujo con Capy y Tone</span>
+          <span class="t-en">A first drawing with Capy and Tone</span>
+        </h2>
         <p>
-          Toca un color y mira cómo se pinta la escena. Es una actividad corta para manos
-          pequeñas, para conversar sobre la amistad y la ayuda mutua, y para acercarse al
-          inglés y al español con naturalidad.
+          <span class="t-es">Elige un color, toca una zona y mira cómo se pinta solo esa parte. También puedes usar el pincel libre.</span>
+          <span class="t-en">Pick a color, tap a region, and watch only that part fill. You can also use the free brush.</span>
         </p>
-        <div class="botones">
-          <a class="boton boton-principal" href={conBase("/colorear")}>Abrir el taller de color</a>
-        </div>
       </div>
       <TallerColor id="taller-inicio" />
     </div>
   </section>
 
   <section class="seccion">
-    <Decoracion src={conBase("/imagenes/flores-prado.png")} class="deco-flor deco-flor-izq" ancho={424} alto={334} />
-    <Decoracion src={conBase("/imagenes/mariposa-lila.png")} class="deco-mariposa deco-mariposa-tres" ancho={50} alto={38} />
+    <Decoracion src="/imagenes/flores-prado.png" class="deco-flor deco-flor-izq" ancho={424} alto={334} />
+    <Decoracion src="/imagenes/mariposa-lila.png" class="deco-mariposa deco-mariposa-tres" ancho={50} alto={38} />
     <div class="contenedor">
       <div class="dos-col invertida">
         <figure class="figura portada">
           <img
             src={conBase("/imagenes/conoce-a-los-amigos.png")}
-            alt="Página para colorear «Meet your new friends: / Conoce a tus nuevos amigos:» con Capy, Tone, Dany y Mara, cada uno en un recuadro junto a su nombre"
+            alt="Página para colorear «Meet your new friends: / Conoce a tus nuevos amigos:» con Capy, Tone, Dany y Mara"
             width="587"
             height="917"
           />
         </figure>
         <div>
-          <h2>Conoce a Capy</h2>
+          <h2>
+            <span class="t-es">Conoce a Capy</span>
+            <span class="t-en">Meet Capy</span>
+          </h2>
           <p>
-            Te presentamos a Capy, una pequeña capibara con mochila y una margarita que siempre la
-            acompaña. En sus aventuras, Capy descubre junto a sus amigos algo muy sencillo y muy
-            valioso: cuando nos ayudamos, todo se vuelve mejor.
-          </p>
-          <p>A lo largo del libro, Capy y sus amigos viven momentos para colorear y conversar:</p>
-          <ul class="lista-check">
-            <li>un <strong>picnic</strong> entre amigos;</li>
-            <li>un <strong>encuentro con otros animales</strong>;</li>
-            <li>un día de <strong>lluvia</strong>;</li>
-            <li>un <strong>charco</strong> que los amigos cruzan juntos.</li>
-          </ul>
-          <p>
-            Sus amigos son <strong>Tone, Dany y Mara</strong>. Cada página tiene
-            <strong>trazos gruesos, áreas amplias y dibujos fáciles de leer</strong>, pensados para
-            las manos pequeñas que recién empiezan a colorear, y el texto aparece en
-            <strong>inglés y español</strong>.
+            <span class="t-es">Capy es una pequeña capibara con mochila y una margarita. Con Tone, Dany y Mara descubre que, cuando nos ayudamos, todo se vuelve mejor.</span>
+            <span class="t-en">Capy is a little capybara with a backpack and a daisy. With Tone, Dany, and Mara, she learns that helping one another makes everything better.</span>
           </p>
           <div class="botones">
-            <a class="boton boton-secundario" href={conBase("/libros/capy")}>Ver la ficha de Capy</a>
+            <a class="boton boton-secundario" href={conBase("/libros/capy")}>
+              <span class="t-es">Ver la ficha de Capy</span>
+              <span class="t-en">See Capy's page</span>
+            </a>
           </div>
         </div>
       </div>
-      <h3 class="centrado" style="margin-top:2rem">Los amigos de Capy</h3>
+      <h3 class="centrado" style="margin-top:2rem">
+        <span class="t-es">Los amigos de Capy</span>
+        <span class="t-en">Capy's friends</span>
+      </h3>
       <Amigos />
       <figure class="figura banner-ilustrado">
         <img
           src={conBase("/imagenes/amigos-prado.jpg")}
           alt="Capy, con mochila y una margarita, junto a Tone, Dany y Mara en un prado con flores, mariposas y un árbol sonriente"
           width="1280"
-          height="759"
+          height="1040"
           loading="lazy"
         />
-        <figcaption>Capy y sus amigos en el prado.</figcaption>
+        <figcaption>Capy y sus amigos en el prado. / Capy and friends in the meadow.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="seccion fondo-suave" id="formatos">
     <div class="contenedor">
-      <h2 class="centrado">Formatos y versiones</h2>
+      <h2 class="centrado">
+        <span class="t-es">Formatos y versiones</span>
+        <span class="t-en">Formats and editions</span>
+      </h2>
       <p class="centrado lectura" style="margin-inline:auto">
-        Cinco opciones publicadas en Gumroad, para familias, cuidadores y docentes.
+        <span class="t-es">Cinco opciones publicadas en Gumroad, para familias, cuidadores y docentes.</span>
+        <span class="t-en">Five editions on Gumroad for families, caregivers, and teachers.</span>
       </p>
-      <div class="opciones">
-        <article class="opcion">
-          <h3>Mini-Cuaderno bilingüe gratis</h3>
-          <p>PDF de 7 páginas, con 4 páginas para colorear.</p>
-          <p class="precio">Gratis (USD 0)</p>
-          {
-            enlaceMini && (
-              <div class="botones">
-                <a class="boton boton-principal" href={enlaceMini} rel="noopener noreferrer" target="_blank">
-                  Descargar gratis
-                </a>
-              </div>
-            )
-          }
-        </article>
-        <article class="opcion">
-          <h3>Libro para colorear bilingüe</h3>
-          <p>PDF imprimible de 38 páginas, con inglés y español en cada página.</p>
-          <p class="precio">USD 6.99</p>
-          {
-            enlaceLibro && (
-              <div class="botones">
-                <a class="boton boton-principal" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
-                  Comprar en Gumroad
-                </a>
-              </div>
-            )
-          }
-        </article>
-        <article class="opcion">
-          <h3>Cuento ilustrado a color</h3>
-          <p>Cuento bilingüe de 35 páginas, con Cuaderno de Actividades Extra.</p>
-          <p class="precio">USD 9.99</p>
-          {
-            enlaceCuento && (
-              <div class="botones">
-                <a class="boton boton-principal" href={enlaceCuento} rel="noopener noreferrer" target="_blank">
-                  Comprar en Gumroad
-                </a>
-              </div>
-            )
-          }
-        </article>
-        <article class="opcion">
-          <h3>Paquete Dúo</h3>
-          <p>El libro para colorear y el cuento ilustrado, juntos.</p>
-          <p class="precio">USD 11.99</p>
-          {
-            enlacePaquete && (
-              <div class="botones">
-                <a class="boton boton-principal" href={enlacePaquete} rel="noopener noreferrer" target="_blank">
-                  Comprar en Gumroad
-                </a>
-              </div>
-            )
-          }
-        </article>
-        <article class="opcion">
-          <h3>Licencia de aula</h3>
-          <p>Pack de 3 PDF bilingües, con Guía Docente y Plan Lector.</p>
-          <p class="precio">USD 19.99</p>
-          {
-            enlaceAula && (
-              <div class="botones">
-                <a class="boton boton-principal" href={enlaceAula} rel="noopener noreferrer" target="_blank">
-                  Comprar en Gumroad
-                </a>
-              </div>
-            )
-          }
-        </article>
-      </div>
+      <ProductosCapy />
     </div>
   </section>
 
-  <section class="seccion">
-    <Decoracion src={conBase("/imagenes/flores-rosadas.png")} class="deco-flor deco-flor-der" ancho={219} alto={150} />
-    <div class="contenedor">
-      <h2 class="centrado">Una actividad creativa para compartir</h2>
-      <div class="dos-col-igual" style="margin-top:1.6rem">
-        <div class="tarjeta">
-          <img class="tarjeta-icono" src={conBase("/imagenes/linea-capy.png")} alt="" width="72" height="108" aria-hidden="true" />
-          <h3>Para familias y cuidadores</h3>
-          <ul class="lista-check">
-            <li><strong>Momentos compartidos:</strong> colorear juntos y conversar sobre lo que pasa en cada escena.</li>
-            <li><strong>Dibujos amables para manos pequeñas:</strong> trazos gruesos y áreas amplias, fáciles de seguir para niñas y niños desde 3 años.</li>
-            <li><strong>Valores para conversar:</strong> amistad, ayuda mutua, cooperación, empatía, escucha y respeto, a partir de las aventuras de Capy.</li>
-            <li><strong>A tu ritmo:</strong> elige una escena, coloréala y vuelve a ella cuando quieras conversar otra vez.</li>
-          </ul>
-        </div>
-        <div class="tarjeta">
-          <img class="tarjeta-icono" src={conBase("/imagenes/linea-tone.png")} alt="" width="72" height="89" aria-hidden="true" />
-          <h3>Para docentes</h3>
-          <ul class="lista-check">
-            <li><strong>Actividades creativas:</strong> pensadas para acompañar conversaciones sobre la amistad y la cooperación con niñas y niños desde 3 años.</li>
-            <li><strong>Dibujos de lectura sencilla:</strong> páginas que se pueden reconocer y colorear con autonomía progresiva.</li>
-            <li><strong>Temas fáciles de conectar:</strong> el picnic, la lluvia y el charco que cruzan juntos abren conversaciones sobre ayudarse y compartir.</li>
-            <li><strong>Preparación sencilla:</strong> una página basta para mirar, colorear y conversar.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+  <CodigosQr />
 
   <section class="seccion fondo-espresso" id="muestra">
     <div class="contenedor">
       <div class="lectura centrado">
-        <h2>Prueba una página con Capy</h2>
+        <h2>
+          <span class="t-es">Prueba una página con Capy</span>
+          <span class="t-en">Try a page with Capy</span>
+        </h2>
         <p>
-          ¿Quieres ver cómo es el libro por dentro? Mira estas páginas de muestra, amplíalas y
-          conoce el estilo de Capy antes de decidir.
+          <span class="t-es">Mira estas páginas de muestra, amplíalas y conoce el estilo de Capy.</span>
+          <span class="t-en">Look at these sample pages, enlarge them, and meet Capy's style.</span>
         </p>
-        <div class="botones" style="justify-content:center">
-          <a class="boton boton-principal" href={conBase("/libros/capy#muestra")}>Ver la muestra completa</a>
-          {
-            enlaceMini && (
-              <a class="boton boton-secundario" href={enlaceMini} rel="noopener noreferrer" target="_blank">
-                Descargar el mini-cuaderno gratis
-              </a>
-            )
-          }
-          {
-            enlaceLibro && (
-              <a class="boton boton-secundario" href={enlaceLibro} rel="noopener noreferrer" target="_blank">
-                Comprar el libro en Gumroad
-              </a>
-            )
-          }
-        </div>
       </div>
       <div style="margin-top:1.6rem">
         <Galeria muestras={muestrasInicio} id="muestra-inicio" />
@@ -313,35 +263,11 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
 
   <section class="seccion">
     <div class="contenedor">
-      <h2>Ideas y actividades con Capy</h2>
-      <p>En nuestro blog compartimos actividades, ideas para el aula y la historia detrás de Capy.</p>
-      <div class="fila-insignias" aria-hidden="true">
-        <img src={conBase("/imagenes/linea-capy.png")} alt="" width="62" height="93" />
-        <img src={conBase("/imagenes/linea-tone.png")} alt="" width="62" height="77" />
-        <img src={conBase("/imagenes/linea-dany.png")} alt="" width="48" height="67" />
-        <img src={conBase("/imagenes/lapiz-color.png")} alt="" width="42" height="52" />
-        <img src={conBase("/imagenes/linea-sol.png")} alt="" width="58" height="63" />
-      </div>
-      <div class="tres-col">
-        <div class="tarjeta">
-          <img class="tarjeta-icono" src={conBase("/imagenes/linea-dany.png")} alt="" width="56" height="79" aria-hidden="true" />
-          <h3>Actividades para familias</h3>
-          <p>Ideas sencillas para colorear, conversar y crear en casa.</p>
-          <a class="enlace-tarjeta" href={conBase("/blog#actividades-para-familias")}>Ver entradas →</a>
-        </div>
-        <div class="tarjeta">
-          <img class="tarjeta-icono" src={conBase("/imagenes/linea-mara.png")} alt="" width="64" height="73" aria-hidden="true" />
-          <h3>Para docentes</h3>
-          <p>Ideas y orientaciones para usar Capy en actividades creativas.</p>
-          <a class="enlace-tarjeta" href={conBase("/blog#para-docentes")}>Ver entradas →</a>
-        </div>
-        <div class="tarjeta">
-          <img class="tarjeta-icono" src={conBase("/imagenes/linea-sol.png")} alt="" width="64" height="70" aria-hidden="true" />
-          <h3>Detrás de Capy</h3>
-          <p>Cómo es Capy y cómo se prepara cada página.</p>
-          <a class="enlace-tarjeta" href={conBase("/blog#detras-de-capy")}>Ver entradas →</a>
-        </div>
-      </div>
+      <h2>
+        <span class="t-es">Ideas y actividades con Capy</span>
+        <span class="t-en">Ideas and activities with Capy</span>
+      </h2>
+      <p>{sitio.lema}</p>
       {
         entradas.length > 0 && (
           <div class="tres-col" style="margin-top:1.4rem">
@@ -365,7 +291,6 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
   </section>
 
   <section class="seccion fondo-suave">
-    <Decoracion src={conBase("/imagenes/mariposa-rosa.png")} class="deco-mariposa deco-mariposa-tres" ancho={50} alto={44} />
     <div class="contenedor dos-col invertida">
       <div class="logo-marco">
         <img
@@ -378,13 +303,19 @@ const muestrasInicio = capy?.data.muestras.filter((muestra) =>
       <div>
         <h2>Sobre CreaMe Editorial</h2>
         <p>
-          CreaMe Editorial crea materiales creativos para familias, cuidadores y docentes que
-          buscan actividades para niñas y niños de 3 a 7 años. Capy es nuestra primera propuesta:
-          un libro bilingüe para colorear que celebra la amistad, la ayuda mutua, la cooperación,
-          la empatía, la escucha y el respeto.
+          CreaMe Editorial crea materiales creativos para familias, cuidadores y docentes.
+          Capy celebra la amistad, la ayuda mutua, la cooperación, la empatía, la escucha y la gratitud,
+          en español e inglés.
         </p>
         <div class="botones">
           <a class="boton boton-secundario" href={conBase("/sobre")}>Conocer la editorial</a>
+          {
+            tienda && (
+              <a class="boton boton-principal" href={tienda} rel="noopener noreferrer" target="_blank">
+                Visitar Gumroad
+              </a>
+            )
+          }
         </div>
       </div>
     </div>
